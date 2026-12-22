@@ -66,6 +66,7 @@ public partial class MainWindow : Window
                 for (int i = 0; i < 180 && _busy; i++) await Task.Delay(500);
                 SearchBox.Text = args.FirstOrDefault(a => a.StartsWith("--find="))?.Substring(7) ?? "";
                 if (args.Contains("--scroll")) { Scroller.ScrollToVerticalOffset(520); }
+                if (args.Contains("--run")) _ = RunBenchmark();
                 if (args.Contains("--rec")) Recommended_Click(null, null);
                 if (args.Contains("--ask")) _ = AskExtreme(GameMode.For("extreme"));
                 FrameworkElement what = Root;

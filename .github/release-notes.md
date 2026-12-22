@@ -3,6 +3,7 @@ Gaming tweaker and debloater for Windows 11.
 **New in 1.2.1**
 
 - "In my game" finds games more reliably, including CS2 and games that block other programs from reading them or hide the mouse pointer in an unusual way. If a game is still not found, pick it from the running programs.
+- **Stop and save** ends a recording early and keeps the result. The history shows how many seconds each run has.
 - While waiting, the benchmark shows which game it has found and when the recording starts.
 
 **New in 1.2.0**

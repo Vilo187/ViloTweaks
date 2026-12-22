@@ -11,8 +11,9 @@ public partial class MainWindow
     BenchStore _bench;
     BenchStore Bench => _bench ??= Benchmark.Load();
     bool IsBench => _tab?.Def.Id == "benchmark";
-    bool BenchAuto => !_settings.GetValueOrDefault("benchInGame");
-    CancellationTokenSource _benchCts;
+    bool BenchAuto => !_settings.GetValueOrDefault("benchInGame") && !_args.Contains("--ingame");   // --ingame: preview images only
+    CancellationTokenSource _benchCts, _benchStop;   // cancel and forget, stop and keep the result
+    Button _benchStopBtn;
     string _benchStatus, _benchPick;   // text while running or after an error; id of the run that is compared
     TextBlock _benchText;
     string PresentMonExe => System.IO.Path.Combine(_engine.CatalogDir, "tools", "PresentMon", "PresentMon.exe");
@@ -21,6 +22,7 @@ public partial class MainWindow
     {
         _benchStatus = s;
         if (_benchText != null) _benchText.Text = s;
+        if (_benchStopBtn != null) _benchStopBtn.IsEnabled = Benchmark.CanStop && _benchStop?.IsCancellationRequested == false;
     }
 
     static string ModeName(string m) => m switch { "on" => "On", "services" => "Services", "extreme" => "Extreme", _ => "Off" };
@@ -126,9 +128,19 @@ public partial class MainWindow
         var btn = running ? BButton("Cancel", false, () => _benchCts?.Cancel()) : BButton("Run benchmark", true, () => _ = RunBenchmark());
         btn.IsEnabled = running || (_dashScanned && !_busy); btn.VerticalAlignment = VerticalAlignment.Center; btn.Margin = new Thickness(16, 0, 0, 0);
         DockPanel.SetDock(btn, Dock.Right); top.Children.Add(btn);
+        _benchStopBtn = null;
+        if (running && !auto)
+        {
+            btn.ToolTip = "Ends the recording without a result"; btn.Margin = new Thickness(8, 0, 0, 0);
+            _benchStopBtn = BButton("Stop and save", true, () => { _benchStop?.Cancel(); _benchStopBtn.IsEnabled = false; });
+            _benchStopBtn.ToolTip = $"Ends the recording now and keeps the result. Possible after {Benchmark.MinSeconds} seconds of play.";
+            ToolTipService.SetShowOnDisabled(_benchStopBtn, true);
+            _benchStopBtn.IsEnabled = Benchmark.CanStop; _benchStopBtn.VerticalAlignment = VerticalAlignment.Center; _benchStopBtn.Margin = new Thickness(16, 0, 0, 0);
+            DockPanel.SetDock(_benchStopBtn, Dock.Right); top.Children.Add(_benchStopBtn);
+        }
         _benchText = BText(_benchStatus ?? (auto
             ? "Runs full screen for about 45 seconds. Do not touch mouse and keyboard meanwhile. Settings for single games, such as CPU priority, only show up under In my game."
-            : "Press Run benchmark, then switch to your game and play. The tool records two minutes of play. Menus do not count if the game hides the mouse pointer during play. Use the same map every time."), running ? "Text1" : "Text2", 12.5);
+            : "Press Run benchmark, then switch to your game and play. The tool records two minutes of play, or less if you stop it earlier. Menus do not count if the game hides the mouse pointer during play. Use the same map every time."), running ? "Text1" : "Text2", 12.5);
         _benchText.LineHeight = 18; _benchText.VerticalAlignment = VerticalAlignment.Center;
         top.Children.Add(_benchText); sp.Children.Add(top);
         OverviewPanel.Children.Add(Wrap(sp));
@@ -154,7 +166,7 @@ public partial class MainWindow
             tools.Children.Add(BIcon(isBase ? "\uE735" : "\uE734", isBase ? "This is the baseline" : "Use as baseline", isBase ? Palette.Yellow : Palette.Gray, () => { SetBaseline(run); BenchSave(); BuildBench(); }));
             tools.Children.Add(BIcon("\uE8AC", "Rename", Palette.Gray, () => _ = RenameRun(run)));
             tools.Children.Add(BIcon("\uE74D", "Delete", Palette.Gray, () => _ = DeleteRun(run)));
-            string sub = (auto ? "" : run.Game + "  ·  ") + $"{run.When:ddd, MMM d, HH:mm}" + (auto && run.Scene != BenchScene.Version ? "  ·  older test version" : "");
+            string sub = (auto ? "" : $"{run.Game}  ·  {run.Seconds:0} s  ·  ") + $"{run.When:ddd, MMM d, HH:mm}" + (auto && run.Scene != BenchScene.Version ? "  ·  older test version" : "");
             var row = BenchRow(sub, run.Name, $"{run.Values["fps"].Value:0}", low, lat, run.Tweaks == null ? run.Setup : $"{run.Tweaks.Count} tweaks\nGame mode {ModeName(run.Mode)}", tools, lowBrush, "Text1", sel ? Palette.Make("#24C026FF") : Brushes.Transparent);
             row.Cursor = Cursors.Hand;
             row.MouseLeftButtonUp += (_, _) => { _benchPick = run.Id; BuildBench(); };
@@ -374,12 +386,12 @@ public partial class MainWindow
         if (_benchCts != null) return;
         bool auto = BenchAuto;
         if (!auto && !File.Exists(PresentMonExe)) { await Ask("\uE7BA", "Benchmark", "PresentMon.exe is missing in the catalog folder. Unzip the complete ZIP file again.", null, "OK"); return; }
-        _benchCts = new CancellationTokenSource();
+        _benchCts = new CancellationTokenSource(); _benchStop = new CancellationTokenSource();
         BenchStatus(auto ? "The test starts in a moment." : "Looking for the game …");
         if (IsBench) BuildBench();
         try
         {
-            var run = auto ? await Benchmark.RunScene(BenchStatus, _benchCts.Token) : await Benchmark.Record(PresentMonExe, BenchStatus, _benchCts.Token, picked: Bench.Game, note: n => _engine.Write("CHECK   benchmark: " + n));
+            var run = auto ? await Benchmark.RunScene(BenchStatus, _benchCts.Token) : await Benchmark.Record(PresentMonExe, BenchStatus, _benchCts.Token, picked: Bench.Game, note: n => _engine.Write("CHECK   benchmark: " + n), stop: _benchStop.Token);
             run.Auto = auto;
             run.Name = run.When.ToString("dddd, HH:mm");
             run.Tweaks = _all.Where(v => !v.IsCheck && !v.IsAction && !v.IsChoice && v.Current == true).GroupBy(v => v.Def.Id).ToDictionary(g => g.Key, g => g.First().Title);

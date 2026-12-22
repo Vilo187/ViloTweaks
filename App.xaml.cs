@@ -24,7 +24,7 @@ public partial class App : Application
             Shutdown(); return;
         }
         var bt = args.FirstOrDefault(a => a.StartsWith("--benchtest="));
-        if (bt != null) { var v = bt[12..].Split(','); Task.Run(() => SelfTest.Bench(v[0], int.Parse(v[1]))).Wait(); Shutdown(); return; }
+        if (bt != null) { var v = bt[12..].Split(','); Task.Run(() => SelfTest.Bench(v[0], int.Parse(v[1]), v.Length > 2 ? int.Parse(v[2]) : 0, v.Length > 3 ? v[3] : null)).Wait(); Shutdown(); return; }
         if (args.Contains("--helper"))
         {
             ShutdownMode = ShutdownMode.OnExplicitShutdown;

@@ -7,12 +7,12 @@ namespace ViloTweaks;
 public static class SelfTest
 {
     /// Records a running process for some seconds and writes the numbers to a text file. With a name instead of a pid the game detection is used too.
-    public static async Task Bench(string who, int seconds)
+    public static async Task Bench(string who, int seconds, int stop = 0, string exe = null)
     {
         string o, notes = ""; int.TryParse(who, out int pid);
         try
         {
-            var r = await Benchmark.Record(Path.Combine(AppContext.BaseDirectory, "catalog", "tools", "PresentMon", "PresentMon.exe"), _ => { }, new CancellationTokenSource(50_000).Token, pid, seconds, pid == 0 ? who : null, n => notes += n + "\n");
+            var r = await Benchmark.Record(exe ?? Path.Combine(AppContext.BaseDirectory, "catalog", "tools", "PresentMon", "PresentMon.exe"), _ => { }, new CancellationTokenSource(50_000).Token, pid, seconds, pid == 0 ? who : null, n => notes += n + "\n", stop > 0 ? new CancellationTokenSource(stop * 1000).Token : default);
             o = $"frames {r.Frames}, {r.Seconds:0.0} s\n" + string.Join("\n", r.Values.Select(v => $"{v.Key} {v.Value.Value:0.00} +- {v.Value.Error:0.00}"));
         }
         catch (Exception ex) { o = "ERR " + ex; }

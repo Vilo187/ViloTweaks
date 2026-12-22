@@ -37,7 +37,8 @@ public class BenchStore
 public class Benchmark
 {
     public const int TargetSeconds = 120;
-    const int MinSeconds = 45, MaxMinutes = 10;
+    public const int MinSeconds = 10;            // shorter recordings say nothing
+    const int MaxMinutes = 10;
     const string Session = "ViloBench";
 
     static readonly string Dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ViloTweaks");
@@ -230,7 +231,7 @@ public class Benchmark
     static double NowMs => Stopwatch.GetTimestamp() * 1000.0 / Stopwatch.Frequency;   // same clock as PresentMon --qpc_time_ms
 
     /// Waits for a game, records until enough seconds of real play are there and returns the result. testPid skips the detection.
-    public static async Task<BenchRun> Record(string presentMon, Action<string> status, CancellationToken ct, int testPid = 0, double seconds = TargetSeconds, string picked = null, Action<string> note = null)
+    public static async Task<BenchRun> Record(string presentMon, Action<string> status, CancellationToken ct, int testPid = 0, double seconds = TargetSeconds, string picked = null, Action<string> note = null, CancellationToken stop = default)
     {
         Directory.CreateDirectory(Dir);
         string csv = Path.Combine(Dir, "bench-" + Guid.NewGuid().ToString("N")[..8] + ".csv");
@@ -293,14 +294,17 @@ public class Benchmark
                     play = nowPlay;
                 }
                 if (play) active += dt;
+                CanStop = pm != null && active >= MinSeconds;
                 if (pm != null)
                 {
+                    if (stop.IsCancellationRequested && CanStop) { if (play) parts.Add((from, now)); note?.Invoke($"stopped by hand after {active:0} seconds"); break; }
                     status(play ? $"Recording {name}: {Math.Min(active, seconds):0} of {seconds:0} seconds" : $"Paused at {active:0} of {seconds:0} seconds. Continues when you play.");
                     bool late = now - began > MaxMinutes * 60_000;
                     if (active >= seconds || (late && active >= MinSeconds)) { if (play) parts.Add((from, now)); break; }
                     if (late) throw new InvalidOperationException($"Only {active:0} seconds of play in {MaxMinutes} minutes. At least {MinSeconds} are needed.");
                 }
             }
+            CanStop = false;
             status("Calculating the result …");
             Stop(presentMon, pm, pmScreen);
             if (!File.Exists(csv) && !File.Exists(csvScreen)) throw new InvalidOperationException("No frames were recorded. The game may use a protection that blocks this.");
@@ -311,11 +315,12 @@ public class Benchmark
         finally
         {
             Stop(presentMon, pm, pmScreen);
-            _byFront = false;
+            _byFront = CanStop = false;
             foreach (var f in new[] { csv, csvScreen }) try { File.Delete(f); } catch { }
         }
     }
 
+    public static bool CanStop { get; private set; }   // enough was recorded for a result
     const int FrontSeconds = 40;
     static bool _byFront;
     static (string Exe, Process Pm, Process Screen) _running;

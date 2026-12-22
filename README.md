@@ -80,7 +80,7 @@ Do you have an Intel CPU, a Ryzen without X3D or a Ryzen with two CCDs? Then you
 *The numbers in the screenshots are sample data.*
 
 - **Automatic test**: a built-in scene that loads the PC in a similar way to CS2, for about 45 seconds. You do not have to play or start a game.
-- **In my game**: measures two minutes of your own game with PresentMon by Intel. Nothing is injected into the game. The game is found by itself, or you pick it from the running programs.
+- **In my game**: measures two minutes of your own game with PresentMon by Intel. Nothing is injected into the game. The game is found by itself, or you pick it from the running programs. **Stop and save** ends the recording earlier and keeps the result, from 10 seconds of play on.
 - **History**: every run is kept with the tweaks that were active. Mark one run as baseline with the star and click any other run to compare FPS, 1% lows, frame times and latency. Small differences within the normal variation are shown as "no clear change".
 - **What limits the FPS**: how long the CPU and the graphics card work on each frame, and which of the two sets the pace, compared with your baseline.
 
