@@ -1,0 +1,8 @@
+bin/
+obj/
+publish/
+dist/
+.vs/
+*.user
+.claude/
+catalog/tools/ViloTimer.exe

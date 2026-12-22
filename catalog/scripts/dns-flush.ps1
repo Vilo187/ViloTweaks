@@ -1,0 +1,1 @@
+﻿function Set-Tweak { Clear-DnsClientCache; 'DNS-Cache geleert' }

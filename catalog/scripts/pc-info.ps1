@@ -1,0 +1,22 @@
+﻿# Facts for the dashboard, one "key=value" per line. Read only.
+$ErrorActionPreference = 'SilentlyContinue'
+$c = Get-CimInstance Win32_Processor | Select-Object -First 1
+"cpu=$(($c.Name -replace '\(R\)|\(TM\)|CPU|\d+-Core Processor|with Radeon Graphics|@.*$', '' -replace '\s+', ' ').Trim())"
+"cpu2=$($c.NumberOfCores) cores, $($c.NumberOfLogicalProcessors) threads"
+$g = @(Get-CimInstance Win32_VideoController | Where-Object { $_.PNPDeviceID -like 'PCI\*' -and $_.Status -eq 'OK' })
+$main = $g | Sort-Object { $_.Name -match 'Radeon\(TM\) Graphics|Radeon Graphics$|UHD|Iris|HD Graphics' }, { -[double]$_.AdapterRAM } | Select-Object -First 1
+"gpu=$($main.Name -replace '\(R\)|\(TM\)', '')"
+if ($main) { "gpu2=Driver $($main.DriverVersion) from $($main.DriverDate.ToString('yyyy-MM-dd'))" }
+$b = Get-CimInstance Win32_BaseBoard; $s = Get-CimInstance Win32_ComputerSystem
+"board=$(if ($b.Product) { $b.Product } else { "$($s.Manufacturer) $($s.Model)" })"
+$i = Get-CimInstance Win32_BIOS
+"bios=BIOS $($i.SMBIOSBIOSVersion) from $($i.ReleaseDate.ToString('yyyy-MM-dd'))"
+$o = Get-CimInstance Win32_OperatingSystem
+$v = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+"win=$($o.Caption -replace '^Microsoft ', '') $($v.DisplayVersion)"
+"win2=Build $($v.CurrentBuild).$($v.UBR)"
+$sb = (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\SecureBoot\State').UEFISecureBootEnabled
+"secureboot=Secure Boot $(if ($sb -eq 1) { 'on' } else { 'off' })"
+$dg = (Get-CimInstance -Namespace root\Microsoft\Windows\DeviceGuard -ClassName Win32_DeviceGuard).VirtualizationBasedSecurityStatus
+"vbs=$(if ($null -eq $dg) { '' } elseif ($dg -eq 2) { 'Core isolation (VBS) running' } else { 'Core isolation (VBS) off' })"
+"plan=$([regex]::Match("$(powercfg /getactivescheme)", '\(([^()]*(\([^()]*\))?[^()]*)\)\s*\*?\s*$').Groups[1].Value)"

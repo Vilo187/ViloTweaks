@@ -1,0 +1,3541 @@
+{
+  "tabs": [
+    {
+      "id": "dashboard",
+      "name": "Dashboard",
+      "icon": "",
+      "subtitle": "Your PC at a glance"
+    },
+    {
+      "id": "benchmark",
+      "name": "Benchmark",
+      "icon": "",
+      "subtitle": "Frametimes and latency, compared over time"
+    },
+    {
+      "id": "gaming",
+      "name": "Gaming",
+      "icon": "",
+      "subtitle": "What games feel directly: background load, power and timers"
+    },
+    {
+      "id": "system",
+      "name": "System",
+      "icon": "",
+      "subtitle": "Windows core, updates and security"
+    },
+    {
+      "id": "input",
+      "name": "Input",
+      "icon": "",
+      "subtitle": "Mouse, keyboard, USB and sound"
+    },
+    {
+      "id": "lan",
+      "name": "LAN",
+      "icon": "",
+      "subtitle": "Network adapter and Windows networking"
+    },
+    {
+      "id": "debloat",
+      "name": "Debloat",
+      "icon": "",
+      "subtitle": "Apps, services and tasks you do not need"
+    },
+    {
+      "id": "privacy",
+      "name": "Privacy",
+      "icon": "",
+      "subtitle": "Telemetry, ads and tracking"
+    },
+    {
+      "id": "visuals",
+      "name": "Visuals",
+      "icon": "",
+      "subtitle": "Desktop, Explorer and taskbar"
+    },
+    {
+      "id": "hardware",
+      "name": "Hardware",
+      "icon": "",
+      "subtitle": "Checks only, nothing is changed here"
+    },
+    {
+      "id": "overview",
+      "name": "Overview",
+      "icon": "",
+      "subtitle": "Startup apps, background programs and services, live"
+    },
+    {
+      "id": "advanced",
+      "name": "Advanced",
+      "icon": "",
+      "subtitle": "For experienced users: undocumented, risky or without proven effect"
+    }
+  ],
+  "categories": [
+    {
+      "id": "games",
+      "name": "Games",
+      "icon": "",
+      "tab": "gaming"
+    },
+    {
+      "id": "background",
+      "name": "Background Load",
+      "icon": "",
+      "tab": "gaming"
+    },
+    {
+      "id": "power",
+      "name": "Power",
+      "icon": "",
+      "tab": "gaming"
+    },
+    {
+      "id": "timer",
+      "name": "Timer",
+      "icon": "",
+      "tab": "gaming"
+    },
+    {
+      "id": "system",
+      "name": "System",
+      "icon": "",
+      "tab": "system"
+    },
+    {
+      "id": "storage",
+      "name": "Storage & Memory",
+      "icon": "",
+      "tab": "system"
+    },
+    {
+      "id": "updates",
+      "name": "Windows Update",
+      "icon": "",
+      "tab": "system"
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "icon": "",
+      "tab": "system"
+    },
+    {
+      "id": "mouse",
+      "name": "Mouse",
+      "icon": "",
+      "tab": "input"
+    },
+    {
+      "id": "keyboard",
+      "name": "Keyboard",
+      "icon": "",
+      "tab": "input"
+    },
+    {
+      "id": "usb",
+      "name": "USB & Interrupts",
+      "icon": "",
+      "tab": "input"
+    },
+    {
+      "id": "sound",
+      "name": "Sound",
+      "icon": "",
+      "tab": "input"
+    },
+    {
+      "id": "lan-adapter",
+      "name": "Network Adapter",
+      "icon": "",
+      "tab": "lan"
+    },
+    {
+      "id": "lan-tcp",
+      "name": "Windows Networking",
+      "icon": "",
+      "tab": "lan"
+    },
+    {
+      "id": "lan-tools",
+      "name": "Tools",
+      "icon": "",
+      "tab": "lan"
+    },
+    {
+      "id": "services",
+      "name": "Services, Tasks & Startup",
+      "icon": "",
+      "tab": "debloat"
+    },
+    {
+      "id": "apps",
+      "name": "Preinstalled Apps",
+      "icon": "",
+      "tab": "debloat"
+    },
+    {
+      "id": "cleanup",
+      "name": "Cleanup",
+      "icon": "",
+      "tab": "debloat"
+    },
+    {
+      "id": "privacy",
+      "name": "Privacy",
+      "icon": "",
+      "tab": "privacy"
+    },
+    {
+      "id": "explorer",
+      "name": "Explorer & Taskbar",
+      "icon": "",
+      "tab": "visuals"
+    },
+    {
+      "id": "effects",
+      "name": "Effects",
+      "icon": "",
+      "tab": "visuals"
+    },
+    {
+      "id": "graphics",
+      "name": "Graphics & Display",
+      "icon": "",
+      "tab": "hardware"
+    },
+    {
+      "id": "ram",
+      "name": "Memory",
+      "icon": "",
+      "tab": "hardware"
+    },
+    {
+      "id": "platform",
+      "name": "Platform",
+      "icon": "",
+      "tab": "hardware"
+    },
+    {
+      "id": "profile",
+      "name": "System Check",
+      "icon": "",
+      "tab": "advanced"
+    },
+    {
+      "id": "timer-expert",
+      "name": "Timer & Scheduler",
+      "icon": "",
+      "tab": "advanced"
+    },
+    {
+      "id": "services-expert",
+      "name": "Services for Experts",
+      "icon": "",
+      "tab": "advanced"
+    },
+    {
+      "id": "repairs",
+      "name": "Repairs",
+      "icon": "",
+      "tab": "advanced"
+    },
+    {
+      "id": "placebos",
+      "name": "Known Placebos",
+      "icon": "",
+      "tab": "advanced"
+    }
+  ],
+  "ratings": {
+    "proven": "Proven",
+    "situational": "Situational",
+    "risky": "Risky",
+    "placebo": "Placebo",
+    "info": "Info"
+  },
+  "tweaks": [
+    {
+      "id": "gamedvr",
+      "category": "games",
+      "type": "registry",
+      "title": "Background recording off",
+      "description": "Stops Windows from recording gameplay in the background (Game DVR).",
+      "rating": "proven",
+      "recommended": true,
+      "entries": [
+        {
+          "path": "HKCU\\System\\GameConfigStore",
+          "name": "GameDVR_Enabled",
+          "kind": "DWord",
+          "value": 0,
+          "default": 1
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR",
+          "name": "AllowGameDVR",
+          "kind": "DWord",
+          "value": 0
+        }
+      ],
+      "impact": 2,
+      "elite": false,
+      "applies": "nextstart"
+    },
+    {
+      "id": "gamebar-capture",
+      "category": "games",
+      "type": "registry",
+      "title": "Game Bar capture off",
+      "description": "Turns off clips and screenshots taken with the Game Bar.",
+      "rating": "proven",
+      "recommended": true,
+      "entries": [
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+          "name": "AppCaptureEnabled",
+          "kind": "DWord",
+          "value": 0
+        }
+      ],
+      "impact": 1,
+      "elite": false,
+      "applies": "nextstart"
+    },
+    {
+      "id": "guide-button",
+      "type": "registry",
+      "entries": [
+        {
+          "path": "HKCU\\Software\\Microsoft\\GameBar",
+          "name": "UseNexusForGameBarEnabled",
+          "kind": "DWord",
+          "value": 0,
+          "default": 1
+        }
+      ],
+      "category": "games",
+      "rating": "info",
+      "impact": 0,
+      "recommended": true,
+      "elite": false,
+      "title": "Controller button does not open Game Bar",
+      "description": "Pressing the Xbox button no longer brings up the Game Bar in the middle of a game.",
+      "safe": true
+    },
+    {
+      "id": "presence-writer",
+      "category": "games",
+      "type": "script",
+      "script": "scripts/presence-writer.ps1",
+      "title": "Game presence process off",
+      "description": "Stops GameBarPresenceWriter, which starts with every game and reports what you play to Xbox. Windows Game Mode keeps working.",
+      "rating": "situational",
+      "recommended": true,
+      "impact": 1,
+      "elite": false
+    },
+    {
+      "id": "game-mode",
+      "category": "games",
+      "type": "registry",
+      "title": "Windows Game Mode on",
+      "description": "Windows holds back driver updates and restart notices while a game runs. Not the same as the game mode switch at the top right.",
+      "rating": "situational",
+      "recommended": true,
+      "entries": [
+        {
+          "path": "HKCU\\Software\\Microsoft\\GameBar",
+          "name": "AutoGameModeEnabled",
+          "kind": "DWord",
+          "value": 1,
+          "default": 1,
+          "absentOk": true
+        }
+      ],
+      "impact": 1,
+      "elite": false,
+      "safe": true,
+      "applies": "nextstart"
+    },
+    {
+      "id": "windowed-opt",
+      "category": "games",
+      "type": "script",
+      "script": "scripts/windowed-opt.ps1",
+      "title": "Optimizations for windowed games",
+      "description": "DirectX 10 and 11 games in a window or borderless get the modern flip model, with latency close to exclusive fullscreen.",
+      "rating": "proven",
+      "recommended": true,
+      "impact": 2,
+      "elite": false,
+      "safe": true,
+      "applies": "nextstart"
+    },
+    {
+      "id": "hags",
+      "category": "games",
+      "type": "registry",
+      "title": "Hardware-accelerated GPU scheduling",
+      "description": "The graphics card manages its own work queue. Required for DLSS frame generation. Helps some games and costs others a little, so test both.",
+      "rating": "situational",
+      "recommended": false,
+      "reboot": true,
+      "entries": [
+        {
+          "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+          "name": "HwSchMode",
+          "kind": "DWord",
+          "value": 2,
+          "default": 1,
+          "absentOk": true
+        }
+      ],
+      "impact": 1,
+      "elite": false
+    },
+    {
+      "id": "mpo",
+      "category": "games",
+      "type": "registry",
+      "title": "Multiplane overlay off",
+      "description": "Fixes flickering, black screens or stutter with several monitors or borderless games. Leave it alone if you have none of these, overlays normally save latency.",
+      "rating": "situational",
+      "recommended": false,
+      "reboot": true,
+      "entries": [
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\Dwm",
+          "name": "OverlayTestMode",
+          "kind": "DWord",
+          "value": 5
+        }
+      ],
+      "impact": 1,
+      "elite": false
+    },
+    {
+      "id": "cs2-flags",
+      "category": "games",
+      "type": "script",
+      "script": "scripts/cs2-flags.ps1",
+      "title": "CS2: exclusive fullscreen, main GPU",
+      "description": "Turns off fullscreen optimizations for cs2.exe and sets it to the high performance graphics card.",
+      "rating": "situational",
+      "recommended": true,
+      "impact": 1,
+      "elite": false,
+      "applies": "nextstart"
+    },
+    {
+      "id": "cs2-priority",
+      "category": "games",
+      "type": "registry",
+      "title": "CS2: high CPU priority",
+      "description": "CS2 is served first when background programs want CPU time at the same moment.",
+      "rating": "situational",
+      "recommended": true,
+      "entries": [
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\cs2.exe\\PerfOptions",
+          "name": "CpuPriorityClass",
+          "kind": "DWord",
+          "value": 3
+        }
+      ],
+      "impact": 1,
+      "elite": false,
+      "safe": true,
+      "applies": "nextstart"
+    },
+    {
+      "id": "games-priority",
+      "type": "registry",
+      "entries": [
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\cod.exe\\PerfOptions",
+          "name": "CpuPriorityClass",
+          "kind": "DWord",
+          "value": 3
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\FortniteClient-Win64-Shipping.exe\\PerfOptions",
+          "name": "CpuPriorityClass",
+          "kind": "DWord",
+          "value": 3
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\VALORANT-Win64-Shipping.exe\\PerfOptions",
+          "name": "CpuPriorityClass",
+          "kind": "DWord",
+          "value": 3
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\r5apex.exe\\PerfOptions",
+          "name": "CpuPriorityClass",
+          "kind": "DWord",
+          "value": 3
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\r5apex_dx12.exe\\PerfOptions",
+          "name": "CpuPriorityClass",
+          "kind": "DWord",
+          "value": 3
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\Discovery.exe\\PerfOptions",
+          "name": "CpuPriorityClass",
+          "kind": "DWord",
+          "value": 3
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\RocketLeague.exe\\PerfOptions",
+          "name": "CpuPriorityClass",
+          "kind": "DWord",
+          "value": 3
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\RainbowSix.exe\\PerfOptions",
+          "name": "CpuPriorityClass",
+          "kind": "DWord",
+          "value": 3
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\DayZ_x64.exe\\PerfOptions",
+          "name": "CpuPriorityClass",
+          "kind": "DWord",
+          "value": 3
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\helldivers2.exe\\PerfOptions",
+          "name": "CpuPriorityClass",
+          "kind": "DWord",
+          "value": 3
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\Overwatch.exe\\PerfOptions",
+          "name": "CpuPriorityClass",
+          "kind": "DWord",
+          "value": 3
+        }
+      ],
+      "category": "games",
+      "rating": "situational",
+      "impact": 1,
+      "recommended": true,
+      "elite": false,
+      "title": "Other games: high CPU priority",
+      "description": "The same for Call of Duty, Fortnite, Valorant, Apex, The Finals, Rocket League, Rainbow Six, DayZ, Helldivers 2 and Overwatch.",
+      "safe": true,
+      "applies": "nextstart"
+    },
+    {
+      "id": "bg-apps",
+      "type": "script",
+      "script": "scripts/bg-apps.ps1",
+      "category": "background",
+      "rating": "situational",
+      "impact": 2,
+      "recommended": true,
+      "elite": true,
+      "title": "Chat and browsers: low priority, integrated GPU",
+      "description": "Discord, Spotify, browsers and the web views of Steam and Epic step back when a game needs the CPU, and draw on the integrated graphics if you have one. The main card then only works for the game. Turn it on again after a Discord update.",
+      "applies": "nextstart"
+    },
+    {
+      "id": "defender-games",
+      "category": "background",
+      "type": "script",
+      "script": "scripts/defender-games.ps1",
+      "title": "Defender skips game folders",
+      "description": "Excludes Steam and Epic libraries from real-time scanning, so files are not checked while a game streams them in. Everything else stays protected. Only install games from trusted sources.",
+      "rating": "situational",
+      "recommended": true,
+      "impact": 2,
+      "elite": true
+    },
+    {
+      "id": "background-apps",
+      "category": "background",
+      "type": "registry",
+      "title": "Store apps do not run in the background",
+      "description": "Microsoft Store apps are closed for real when you close them.",
+      "rating": "proven",
+      "recommended": true,
+      "entries": [
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+          "name": "LetAppsRunInBackground",
+          "kind": "DWord",
+          "value": 2
+        }
+      ],
+      "impact": 1,
+      "elite": false,
+      "applies": "signout"
+    },
+    {
+      "id": "power-plan",
+      "category": "power",
+      "type": "script",
+      "script": "scripts/power-plan.ps1",
+      "title": "Vilo Performance power plan",
+      "description": "CPU cores never park and keep their clock, USB, PCIe and SSD do not go to sleep. Avoids small delays from waking up. Uses more power at idle. Not for Ryzen X3D chips with 12 or 16 cores, they need core parking.",
+      "rating": "proven",
+      "recommended": true,
+      "impact": 3,
+      "elite": false
+    },
+    {
+      "id": "hibernate",
+      "category": "power",
+      "type": "script",
+      "script": "scripts/hibernate.ps1",
+      "title": "Hibernation and Fast Startup off",
+      "description": "Every start is a clean start with freshly loaded drivers. Also frees several GB on the Windows drive.",
+      "rating": "info",
+      "recommended": true,
+      "impact": 1,
+      "elite": false
+    },
+    {
+      "id": "power-throttling",
+      "category": "power",
+      "type": "registry",
+      "title": "Power throttling off",
+      "description": "Stops Windows from slowing background programs. Helps on Intel CPUs when it slows the wrong program. On Ryzen leave it on, slower background programs are what you want.",
+      "rating": "situational",
+      "recommended": false,
+      "entries": [
+        {
+          "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling",
+          "name": "PowerThrottlingOff",
+          "kind": "DWord",
+          "value": 1
+        }
+      ],
+      "impact": 1,
+      "elite": false,
+      "reboot": true
+    },
+    {
+      "id": "timer-choice",
+      "category": "timer",
+      "type": "choice",
+      "title": "Timer resolution",
+      "description": "How precisely Windows wakes programs. Fine values steady frame limiters and games that wait with Sleep(). Set at every logon by a small helper. 0.504 to 0.507 ms is more accurate than 0.500 on most PCs.",
+      "rating": "situational",
+      "impact": 2,
+      "elite": true,
+      "options": [
+        "timer-0500",
+        "timer-0504",
+        "timer-res",
+        "timer-1000"
+      ],
+      "recommended": false
+    },
+    {
+      "id": "timer-res",
+      "category": "timer",
+      "type": "script",
+      "script": "scripts/timer-res.ps1",
+      "title": "Timer resolution 0.507 ms",
+      "description": "Sets the timer resolution to 0.507 ms at every logon.",
+      "rating": "situational",
+      "recommended": true,
+      "impact": 2,
+      "optionLabel": "0.507 ms",
+      "elite": false,
+      "safe": true,
+      "desktopOnly": true
+    },
+    {
+      "id": "timer-0504",
+      "category": "timer",
+      "type": "script",
+      "script": "scripts/timer-0504.ps1",
+      "title": "Timer resolution 0.504 ms",
+      "description": "Sets the timer resolution to 0.504 ms at every logon.",
+      "rating": "situational",
+      "impact": 2,
+      "elite": false,
+      "optionLabel": "0.504 ms",
+      "recommended": false
+    },
+    {
+      "id": "timer-0500",
+      "category": "timer",
+      "type": "script",
+      "script": "scripts/timer-0500.ps1",
+      "title": "Timer resolution 0.500 ms",
+      "description": "Sets the timer resolution to 0.500 ms at every logon.",
+      "rating": "situational",
+      "impact": 2,
+      "optionLabel": "0.500 ms",
+      "recommended": false,
+      "elite": false
+    },
+    {
+      "id": "timer-1000",
+      "category": "timer",
+      "type": "script",
+      "script": "scripts/timer-1000.ps1",
+      "title": "Timer resolution 1.000 ms",
+      "description": "Sets the timer resolution to 1.000 ms at every logon.",
+      "rating": "situational",
+      "impact": 1,
+      "optionLabel": "1.000 ms",
+      "recommended": false,
+      "elite": false
+    },
+    {
+      "id": "global-timer",
+      "category": "timer",
+      "type": "registry",
+      "title": "Timer resolution applies to all programs",
+      "description": "Windows 11 normally limits a fine timer to the program that asked for it. This makes it system-wide. Needed for the setting above to reach games.",
+      "rating": "situational",
+      "recommended": true,
+      "reboot": true,
+      "entries": [
+        {
+          "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel",
+          "name": "GlobalTimerResolutionRequests",
+          "kind": "DWord",
+          "value": 1
+        }
+      ],
+      "impact": 2,
+      "elite": true,
+      "safe": true,
+      "desktopOnly": true
+    },
+    {
+      "id": "dynamic-tick",
+      "category": "timer",
+      "type": "script",
+      "script": "scripts/dynamic-tick.ps1",
+      "title": "Dynamic tick off",
+      "description": "The system timer keeps ticking when the CPU is idle. Reported to help on some PCs, there are no solid measurements.",
+      "rating": "situational",
+      "recommended": false,
+      "reboot": true,
+      "impact": 1,
+      "elite": false
+    },
+    {
+      "id": "prio-choice",
+      "category": "system",
+      "type": "choice",
+      "title": "CPU time slices",
+      "description": "How Windows shares CPU time between programs. 0x24 aims at latency: short slices, game and background treated equally. 0x2A aims at FPS: longer fixed slices, the active window gets a higher priority. 0x26 is balanced and behaves like the Windows default.",
+      "rating": "situational",
+      "impact": 1,
+      "elite": true,
+      "options": [
+        "prio-24",
+        "prio-2a",
+        "prio-sep"
+      ],
+      "recommended": false
+    },
+    {
+      "id": "prio-24",
+      "category": "system",
+      "type": "registry",
+      "title": "Time slices 0x24",
+      "description": "Short slices, no preference for the active window.",
+      "rating": "situational",
+      "impact": 1,
+      "entries": [
+        {
+          "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl",
+          "name": "Win32PrioritySeparation",
+          "kind": "DWord",
+          "value": 36,
+          "default": 2
+        }
+      ],
+      "optionLabel": "0x24  latency",
+      "recommended": true,
+      "elite": false
+    },
+    {
+      "id": "prio-2a",
+      "category": "system",
+      "type": "registry",
+      "title": "Time slices 0x2A",
+      "description": "Fixed slices, active window preferred.",
+      "rating": "situational",
+      "impact": 1,
+      "entries": [
+        {
+          "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl",
+          "name": "Win32PrioritySeparation",
+          "kind": "DWord",
+          "value": 42,
+          "default": 2
+        }
+      ],
+      "optionLabel": "0x2A  FPS",
+      "recommended": false,
+      "elite": false
+    },
+    {
+      "id": "prio-sep",
+      "category": "system",
+      "type": "registry",
+      "title": "Time slices 0x26",
+      "description": "Same behavior as the Windows default.",
+      "rating": "situational",
+      "recommended": false,
+      "entries": [
+        {
+          "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl",
+          "name": "Win32PrioritySeparation",
+          "kind": "DWord",
+          "value": 38,
+          "default": 2
+        }
+      ],
+      "impact": 1,
+      "optionLabel": "0x26  balanced",
+      "elite": false
+    },
+    {
+      "id": "mmcss",
+      "category": "system",
+      "type": "registry",
+      "title": "Multimedia scheduler tuned",
+      "description": "Audio and other registered threads may use up to 90 % of the CPU instead of 80 %. Mostly helps sound, few games register here. Network throttling stays at the default, because turning it off raises driver latency.",
+      "rating": "situational",
+      "recommended": true,
+      "entries": [
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+          "name": "SystemResponsiveness",
+          "kind": "DWord",
+          "value": 10,
+          "default": 20
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+          "name": "NetworkThrottlingIndex",
+          "kind": "DWord",
+          "value": 10,
+          "default": 10,
+          "absentOk": true
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+          "name": "NoLazyMode",
+          "kind": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+          "name": "AlwaysOn",
+          "kind": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+          "name": "GPU Priority",
+          "kind": "DWord",
+          "value": 8,
+          "default": 8
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+          "name": "Priority",
+          "kind": "DWord",
+          "value": 2,
+          "default": 2
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+          "name": "Scheduling Category",
+          "kind": "String",
+          "value": "High",
+          "default": "Medium"
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+          "name": "SFIO Priority",
+          "kind": "String",
+          "value": "High",
+          "default": "Normal"
+        }
+      ],
+      "impact": 1,
+      "elite": false,
+      "safe": true,
+      "reboot": true
+    },
+    {
+      "id": "fth",
+      "category": "system",
+      "type": "registry",
+      "title": "Fault Tolerant Heap off",
+      "description": "After repeated crashes Windows gives a program a slower memory manager for good. This prevents that.",
+      "rating": "situational",
+      "recommended": true,
+      "entries": [
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\FTH",
+          "name": "Enabled",
+          "kind": "DWord",
+          "value": 0,
+          "default": 1
+        }
+      ],
+      "impact": 1,
+      "elite": false,
+      "safe": true,
+      "reboot": true
+    },
+    {
+      "id": "svchost-split",
+      "category": "system",
+      "type": "script",
+      "script": "scripts/svchost-split.ps1",
+      "title": "Group Windows services",
+      "description": "Services share processes instead of getting one each. Fewer background processes and less memory used.",
+      "rating": "situational",
+      "recommended": true,
+      "impact": 1,
+      "reboot": true,
+      "elite": false
+    },
+    {
+      "id": "startup-delay",
+      "category": "system",
+      "type": "registry",
+      "title": "Startup apps without delay",
+      "description": "Windows normally waits a few seconds after logon before it starts them.",
+      "rating": "info",
+      "recommended": true,
+      "entries": [
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+          "name": "StartupDelayInMSec",
+          "kind": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+          "name": "WaitForIdleState",
+          "kind": "DWord",
+          "value": 0
+        }
+      ],
+      "impact": 0,
+      "elite": false,
+      "safe": true,
+      "applies": "signout"
+    },
+    {
+      "id": "restart-apps",
+      "type": "registry",
+      "entries": [
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
+          "name": "RestartApps",
+          "kind": "DWord",
+          "value": 0,
+          "default": 0,
+          "absentOk": true
+        }
+      ],
+      "category": "system",
+      "rating": "info",
+      "impact": 0,
+      "recommended": true,
+      "elite": false,
+      "title": "Do not reopen apps after a restart",
+      "description": "Windows no longer brings back browsers and folders that were open before.",
+      "safe": true
+    },
+    {
+      "id": "bsod-details",
+      "category": "system",
+      "type": "registry",
+      "title": "Detailed blue screen",
+      "description": "Shows the error code and parameters. Useful when overclocking.",
+      "rating": "info",
+      "recommended": true,
+      "entries": [
+        {
+          "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\CrashControl",
+          "name": "DisplayParameters",
+          "kind": "DWord",
+          "value": 1
+        }
+      ],
+      "impact": 0,
+      "elite": false,
+      "safe": true,
+      "reboot": true
+    },
+    {
+      "id": "last-access",
+      "category": "storage",
+      "type": "script",
+      "script": "scripts/last-access.ps1",
+      "title": "Last access timestamps off",
+      "description": "Opening a file no longer writes a new timestamp to the drive.",
+      "rating": "proven",
+      "recommended": true,
+      "impact": 1,
+      "elite": false,
+      "safe": true,
+      "reboot": true
+    },
+    {
+      "id": "mem-compression",
+      "category": "storage",
+      "type": "script",
+      "script": "scripts/mem-compression.ps1",
+      "title": "Memory compression off",
+      "description": "Saves CPU time in the background. Only with 32 GB of RAM or more, with less memory it does more harm than good.",
+      "rating": "situational",
+      "recommended": true,
+      "impact": 1,
+      "reboot": true,
+      "elite": false
+    },
+    {
+      "id": "short-names",
+      "type": "registry",
+      "entries": [
+        {
+          "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+          "name": "NtfsDisable8dot3NameCreation",
+          "kind": "DWord",
+          "value": 1,
+          "default": 2
+        }
+      ],
+      "reboot": true,
+      "category": "storage",
+      "rating": "info",
+      "impact": 0,
+      "recommended": false,
+      "elite": false,
+      "title": "Short 8.3 file names off",
+      "description": "New files no longer get a second DOS name such as PROGRA~1. Very old installers may need them."
+    },
+    {
+      "id": "wu-drivers",
+      "category": "updates",
+      "type": "registry",
+      "title": "No drivers through Windows Update",
+      "description": "Windows no longer replaces your graphics, chipset or network driver. Security updates still install.",
+      "rating": "proven",
+      "recommended": true,
+      "impact": 0,
+      "entries": [
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "ExcludeWUDriversInQualityUpdate",
+          "kind": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DriverSearching",
+          "name": "SearchOrderConfig",
+          "kind": "DWord",
+          "value": 0,
+          "default": 1
+        }
+      ],
+      "elite": false
+    },
+    {
+      "id": "delivery-opt",
+      "type": "registry",
+      "entries": [
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+          "name": "DODownloadMode",
+          "kind": "DWord",
+          "value": 0
+        }
+      ],
+      "category": "updates",
+      "rating": "proven",
+      "impact": 1,
+      "recommended": true,
+      "elite": false,
+      "title": "Do not share updates with other PCs",
+      "description": "Updates come straight from Microsoft and your upload is not used to serve other PCs.",
+      "safe": true
+    },
+    {
+      "id": "maintenance",
+      "type": "registry",
+      "entries": [
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\Maintenance",
+          "name": "MaintenanceDisabled",
+          "kind": "DWord",
+          "value": 1
+        }
+      ],
+      "category": "updates",
+      "rating": "situational",
+      "impact": 1,
+      "recommended": false,
+      "elite": false,
+      "title": "Automatic maintenance off",
+      "description": "No defragmentation, scans and cleanup when the PC is idle. Turning on game mode already stops maintenance while you play, so this is rarely needed."
+    },
+    {
+      "id": "vbs",
+      "category": "security",
+      "type": "registry",
+      "title": "Core isolation (VBS) off",
+      "description": "Steadier frame times and more FPS in CPU-heavy games, but one protection layer against kernel malware less. Some anti-cheats such as FACEIT may require it.",
+      "rating": "risky",
+      "recommended": false,
+      "reboot": true,
+      "entries": [
+        {
+          "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+          "name": "EnableVirtualizationBasedSecurity",
+          "kind": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity",
+          "name": "Enabled",
+          "kind": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeviceGuard",
+          "name": "EnableVirtualizationBasedSecurity",
+          "kind": "DWord",
+          "value": 0
+        }
+      ],
+      "impact": 3,
+      "elite": false
+    },
+    {
+      "id": "wpbt",
+      "category": "security",
+      "type": "registry",
+      "title": "BIOS may not install programs",
+      "description": "Blocks vendor tools that the mainboard injects into Windows (WPBT).",
+      "rating": "info",
+      "recommended": true,
+      "reboot": true,
+      "entries": [
+        {
+          "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager",
+          "name": "DisableWpbtExecution",
+          "kind": "DWord",
+          "value": 1
+        }
+      ],
+      "impact": 0,
+      "elite": false
+    },
+    {
+      "id": "check-defender",
+      "category": "security",
+      "type": "check",
+      "script": "scripts/check-defender.ps1",
+      "title": "Defender real-time protection on",
+      "description": "Should stay on.",
+      "rating": "info",
+      "impact": 0,
+      "recommended": false,
+      "elite": false
+    },
+    {
+      "id": "mouse-accel",
+      "category": "mouse",
+      "type": "registry",
+      "title": "Mouse acceleration off",
+      "description": "The same hand movement always moves the pointer the same distance. Matters on the desktop and in games without raw input.",
+      "rating": "proven",
+      "recommended": true,
+      "entries": [
+        {
+          "path": "HKCU\\Control Panel\\Mouse",
+          "name": "MouseSpeed",
+          "kind": "String",
+          "value": "0",
+          "default": "1"
+        },
+        {
+          "path": "HKCU\\Control Panel\\Mouse",
+          "name": "MouseThreshold1",
+          "kind": "String",
+          "value": "0",
+          "default": "6"
+        },
+        {
+          "path": "HKCU\\Control Panel\\Mouse",
+          "name": "MouseThreshold2",
+          "kind": "String",
+          "value": "0",
+          "default": "10"
+        }
+      ],
+      "impact": 2,
+      "elite": false,
+      "applies": "signout"
+    },
+    {
+      "id": "mouse-bg",
+      "type": "registry",
+      "entries": [
+        {
+          "path": "HKCU\\Control Panel\\Mouse",
+          "name": "RawMouseThrottleDuration",
+          "kind": "DWord",
+          "value": 20
+        }
+      ],
+      "reboot": true,
+      "category": "mouse",
+      "rating": "situational",
+      "impact": 1,
+      "recommended": true,
+      "elite": true,
+      "title": "Mouse: less load from background windows",
+      "description": "Programs in the background receive mouse updates 50 instead of 125 times per second. Saves CPU time with 1000 to 8000 Hz mice, the game itself is not affected.",
+      "safe": true
+    },
+    {
+      "id": "mouse-speed",
+      "category": "mouse",
+      "type": "registry",
+      "title": "Pointer speed 8 of 20",
+      "description": "A personal preset for the desktop. The Windows default is 10.",
+      "rating": "info",
+      "recommended": false,
+      "entries": [
+        {
+          "path": "HKCU\\Control Panel\\Mouse",
+          "name": "MouseSensitivity",
+          "kind": "String",
+          "value": "8",
+          "default": "10"
+        }
+      ],
+      "impact": 0,
+      "elite": false,
+      "applies": "signout"
+    },
+    {
+      "id": "keyboard",
+      "category": "keyboard",
+      "type": "registry",
+      "title": "Fast key repeat",
+      "description": "Shortest delay and fastest rate when you hold a key. Does not change how quickly a single key press arrives.",
+      "rating": "info",
+      "recommended": true,
+      "entries": [
+        {
+          "path": "HKCU\\Control Panel\\Keyboard",
+          "name": "KeyboardDelay",
+          "kind": "String",
+          "value": "0",
+          "default": "1"
+        },
+        {
+          "path": "HKCU\\Control Panel\\Keyboard",
+          "name": "KeyboardSpeed",
+          "kind": "String",
+          "value": "31",
+          "default": "31"
+        }
+      ],
+      "impact": 0,
+      "elite": false,
+      "applies": "signout"
+    },
+    {
+      "id": "sticky-keys",
+      "category": "keyboard",
+      "type": "registry",
+      "title": "No accessibility popups",
+      "description": "Pressing Shift five times or holding it no longer interrupts a match (Sticky, Filter and Toggle Keys).",
+      "rating": "proven",
+      "recommended": true,
+      "entries": [
+        {
+          "path": "HKCU\\Control Panel\\Accessibility\\StickyKeys",
+          "name": "Flags",
+          "kind": "String",
+          "value": "26",
+          "default": "510"
+        },
+        {
+          "path": "HKCU\\Control Panel\\Accessibility\\Keyboard Response",
+          "name": "Flags",
+          "kind": "String",
+          "value": "122",
+          "default": "126"
+        },
+        {
+          "path": "HKCU\\Control Panel\\Accessibility\\ToggleKeys",
+          "name": "Flags",
+          "kind": "String",
+          "value": "58",
+          "default": "62"
+        }
+      ],
+      "impact": 1,
+      "elite": false,
+      "safe": true,
+      "applies": "signout"
+    },
+    {
+      "id": "dynamic-lighting",
+      "category": "keyboard",
+      "type": "script",
+      "script": "scripts/dynamic-lighting.ps1",
+      "title": "Windows Dynamic Lighting off",
+      "description": "Windows stops sending color updates to RGB keyboards and mice. Only the vendor software controls the lighting.",
+      "rating": "situational",
+      "recommended": true,
+      "impact": 1,
+      "elite": true
+    },
+    {
+      "id": "device-power",
+      "category": "usb",
+      "type": "script",
+      "script": "scripts/device-power.ps1",
+      "title": "Devices never go to sleep",
+      "description": "Turns off \"Allow the computer to turn off this device\" for USB, network and other devices. Turn it on again after plugging something into a new port.",
+      "rating": "proven",
+      "recommended": true,
+      "impact": 2,
+      "elite": false,
+      "safe": true,
+      "desktopOnly": true
+    },
+    {
+      "id": "irq-affinity",
+      "category": "usb",
+      "type": "script",
+      "script": "scripts/irq-affinity.ps1",
+      "title": "Separate CPU cores for USB, network and audio",
+      "description": "Interrupts from mouse, network and sound no longer share a core with each other or with core 0. Needs 12 threads or more. Do not limit games to certain cores afterwards.",
+      "rating": "situational",
+      "recommended": true,
+      "reboot": true,
+      "impact": 2,
+      "elite": true
+    },
+    {
+      "id": "msi-mode",
+      "category": "usb",
+      "type": "script",
+      "script": "scripts/msi-mode.ps1",
+      "title": "MSI mode for GPU, network and USB",
+      "description": "The modern way for devices to signal the CPU, without shared lines. Current drivers use it already, this keeps it that way.",
+      "rating": "proven",
+      "recommended": true,
+      "impact": 1,
+      "reboot": true,
+      "elite": false
+    },
+    {
+      "id": "audio-fx",
+      "category": "sound",
+      "type": "script",
+      "script": "scripts/audio-fx.ps1",
+      "title": "Audio enhancements off",
+      "description": "Equalizer, bass boost and virtual surround of the driver are skipped. Footsteps stay unprocessed and in-game spatial sound is not distorted.",
+      "rating": "proven",
+      "recommended": true,
+      "impact": 1,
+      "elite": false
+    },
+    {
+      "id": "audio-latency",
+      "category": "sound",
+      "type": "script",
+      "script": "scripts/audio-latency.ps1",
+      "title": "Smallest audio buffer",
+      "description": "A small helper asks the driver for its shortest buffer, often 3 instead of 10 ms. Some drivers only allow 10 ms, then nothing changes. The value is shown here.",
+      "rating": "situational",
+      "recommended": true,
+      "impact": 1,
+      "elite": true
+    },
+    {
+      "id": "audio-idle",
+      "category": "sound",
+      "type": "script",
+      "script": "scripts/audio-idle.ps1",
+      "title": "Onboard sound stays awake",
+      "description": "The sound chip does not go to sleep after 10 seconds of silence. Prevents crackling and a late first sound. USB headsets are not affected.",
+      "rating": "situational",
+      "recommended": true,
+      "impact": 1,
+      "reboot": true,
+      "elite": false
+    },
+    {
+      "id": "nic-power",
+      "category": "lan-adapter",
+      "type": "script",
+      "script": "scripts/nic-power.ps1",
+      "title": "Network adapter power saving off",
+      "description": "Turns off Green Ethernet, Energy Efficient Ethernet and similar features that add wake-up delays.",
+      "rating": "proven",
+      "recommended": true,
+      "impact": 2,
+      "elite": false
+    },
+    {
+      "id": "nic-latency",
+      "category": "lan-adapter",
+      "type": "script",
+      "script": "scripts/nic-latency.ps1",
+      "title": "Report packets immediately",
+      "description": "Interrupt moderation and flow control off. Lowest network driver latency, slightly more CPU load. Your ping does not change.",
+      "rating": "situational",
+      "recommended": true,
+      "impact": 1,
+      "elite": false
+    },
+    {
+      "id": "nic-rss",
+      "category": "lan-adapter",
+      "type": "script",
+      "script": "scripts/nic-rss.ps1",
+      "title": "Receive side scaling on",
+      "description": "Spreads network work over several cores instead of piling it on one.",
+      "rating": "proven",
+      "recommended": true,
+      "impact": 1,
+      "elite": false
+    },
+    {
+      "id": "nic-buffers",
+      "category": "lan-adapter",
+      "type": "script",
+      "script": "scripts/nic-buffers.ps1",
+      "title": "Larger network buffers",
+      "description": "Fewer lost packets under heavy load, for example downloads while playing. Also turns off Large Send Offload. The connection drops briefly while applying.",
+      "rating": "situational",
+      "recommended": false,
+      "impact": 1,
+      "elite": false
+    },
+    {
+      "id": "check-link-speed",
+      "category": "lan-adapter",
+      "type": "check",
+      "script": "scripts/check-link-speed.ps1",
+      "title": "Network cable at full speed",
+      "description": "Below 1 Gbit/s usually means a bad cable or port.",
+      "rating": "info",
+      "impact": 1,
+      "recommended": false,
+      "elite": false
+    },
+    {
+      "id": "check-nic-driver",
+      "category": "lan-adapter",
+      "type": "check",
+      "script": "scripts/check-nic-driver.ps1",
+      "title": "Network driver is recent",
+      "description": "Older than two years: get the current one from your mainboard or network chip vendor.",
+      "rating": "info",
+      "impact": 1,
+      "recommended": false,
+      "elite": false
+    },
+    {
+      "id": "dns",
+      "category": "lan-tcp",
+      "type": "script",
+      "script": "scripts/dns.ps1",
+      "title": "Quad9 DNS",
+      "description": "Blocks known malicious sites and keeps lookups away from your provider. No effect on ping.",
+      "rating": "info",
+      "recommended": false,
+      "impact": 0,
+      "elite": false
+    },
+    {
+      "id": "qos",
+      "category": "lan-tcp",
+      "type": "script",
+      "script": "scripts/qos.ps1",
+      "title": "Prioritize CS2 packets",
+      "description": "Marks CS2 traffic as urgent (DSCP 46). Only works if your router honors the mark, most provider routers ignore it.",
+      "rating": "situational",
+      "recommended": false,
+      "impact": 0,
+      "elite": false
+    },
+    {
+      "id": "teredo",
+      "category": "lan-tcp",
+      "type": "script",
+      "script": "scripts/teredo.ps1",
+      "title": "Teredo off",
+      "description": "Removes an old IPv6 tunnel. Can break Xbox party chat. No effect on ping.",
+      "rating": "info",
+      "recommended": false,
+      "impact": 0,
+      "elite": false
+    },
+    {
+      "id": "dns-flush",
+      "category": "lan-tools",
+      "type": "action",
+      "script": "scripts/dns-flush.ps1",
+      "title": "Clear DNS cache",
+      "description": "Helps when a website or game server cannot be reached after a change.",
+      "rating": "info",
+      "impact": 0,
+      "recommended": false,
+      "elite": false
+    },
+    {
+      "id": "svc-telemetry",
+      "category": "services",
+      "type": "service",
+      "title": "Telemetry services off",
+      "description": "Services that collect and send diagnostic data to Microsoft.",
+      "rating": "proven",
+      "recommended": true,
+      "services": [
+        {
+          "name": "DiagTrack",
+          "default": "Automatic"
+        },
+        {
+          "name": "dmwappushservice",
+          "default": "Manual"
+        },
+        {
+          "name": "diagnosticshub.standardcollector.service",
+          "default": "Manual"
+        }
+      ],
+      "impact": 1,
+      "elite": false,
+      "safe": true
+    },
+    {
+      "id": "svc-sysmain",
+      "category": "services",
+      "type": "service",
+      "title": "SysMain (Superfetch) off",
+      "description": "Stops preloading programs into memory. Safe if Windows and your games are on SSDs.",
+      "rating": "situational",
+      "recommended": true,
+      "services": [
+        {
+          "name": "SysMain",
+          "default": "Automatic"
+        }
+      ],
+      "impact": 1,
+      "elite": false
+    },
+    {
+      "id": "svc-search",
+      "category": "services",
+      "type": "service",
+      "title": "Search indexing off",
+      "description": "No indexing in the background. File search takes longer, the Start menu still finds programs.",
+      "rating": "situational",
+      "recommended": true,
+      "services": [
+        {
+          "name": "WSearch",
+          "default": "AutomaticDelayed"
+        }
+      ],
+      "impact": 1,
+      "elite": false
+    },
+    {
+      "id": "svc-unused",
+      "category": "services",
+      "type": "service",
+      "title": "Unused services off",
+      "description": "Maps, location, demo mode, AI components, app inventory, phone connection, scanner and offline files.",
+      "rating": "situational",
+      "recommended": true,
+      "services": [
+        {
+          "name": "MapsBroker",
+          "default": "Manual"
+        },
+        {
+          "name": "lfsvc",
+          "default": "Manual"
+        },
+        {
+          "name": "RetailDemo",
+          "default": "Manual"
+        },
+        {
+          "name": "WSAIFabricSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "whesvc",
+          "default": "Manual"
+        },
+        {
+          "name": "InventorySvc",
+          "default": "Manual"
+        },
+        {
+          "name": "PcaSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "TrkWks",
+          "default": "Automatic"
+        },
+        {
+          "name": "DusmSvc",
+          "default": "Automatic"
+        },
+        {
+          "name": "CDPSvc",
+          "default": "AutomaticDelayed"
+        },
+        {
+          "name": "lmhosts",
+          "default": "Manual"
+        },
+        {
+          "name": "SSDPSRV",
+          "default": "Manual"
+        },
+        {
+          "name": "StiSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "AssignedAccessManagerSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "CscService",
+          "default": "Manual"
+        }
+      ],
+      "impact": 1,
+      "elite": false
+    },
+    {
+      "id": "svc-drivers",
+      "category": "services",
+      "type": "service",
+      "title": "Unneeded drivers off",
+      "description": "Data usage monitor (known for latency spikes), packet capture, Hyper-V guest, floppy, FireWire, infrared and smart card drivers. Storage, firewall and VPN stay untouched.",
+      "rating": "situational",
+      "recommended": true,
+      "impact": 2,
+      "reboot": true,
+      "services": [
+        {
+          "name": "Ndu",
+          "default": "Automatic"
+        },
+        {
+          "name": "NdisCap",
+          "default": "System"
+        },
+        {
+          "name": "bam",
+          "default": "System"
+        },
+        {
+          "name": "CSC",
+          "default": "System"
+        },
+        {
+          "name": "rdpbus",
+          "default": "Manual"
+        },
+        {
+          "name": "beep",
+          "default": "System"
+        },
+        {
+          "name": "bowser",
+          "default": "Manual"
+        },
+        {
+          "name": "umbus",
+          "default": "Manual"
+        },
+        {
+          "name": "NdisVirtualBus",
+          "default": "Manual"
+        },
+        {
+          "name": "vwififlt",
+          "default": "System"
+        },
+        {
+          "name": "vwifibus",
+          "default": "Manual"
+        },
+        {
+          "name": "vwifimp",
+          "default": "Manual"
+        },
+        {
+          "name": "vmgid",
+          "default": "Manual"
+        },
+        {
+          "name": "gencounter",
+          "default": "Manual"
+        },
+        {
+          "name": "hyperkbd",
+          "default": "Manual"
+        },
+        {
+          "name": "HyperVideo",
+          "default": "Manual"
+        },
+        {
+          "name": "TsUsbFlt",
+          "default": "Manual"
+        },
+        {
+          "name": "TsUsbGD",
+          "default": "Manual"
+        },
+        {
+          "name": "tsusbhub",
+          "default": "Manual"
+        },
+        {
+          "name": "usbcir",
+          "default": "Manual"
+        },
+        {
+          "name": "WacomPen",
+          "default": "Manual"
+        },
+        {
+          "name": "fdc",
+          "default": "Manual"
+        },
+        {
+          "name": "flpydisk",
+          "default": "Manual"
+        },
+        {
+          "name": "sfloppy",
+          "default": "Manual"
+        },
+        {
+          "name": "1394ohci",
+          "default": "Manual"
+        },
+        {
+          "name": "circlass",
+          "default": "Manual"
+        },
+        {
+          "name": "cht4vbd",
+          "default": "Manual"
+        },
+        {
+          "name": "AppvVemgr",
+          "default": "Manual"
+        },
+        {
+          "name": "dam",
+          "default": "System"
+        },
+        {
+          "name": "acpitime",
+          "default": "Manual"
+        },
+        {
+          "name": "AcpiPmi",
+          "default": "Manual"
+        },
+        {
+          "name": "scfilter",
+          "default": "Manual"
+        },
+        {
+          "name": "UevAgentDriver",
+          "default": "Disabled"
+        }
+      ],
+      "elite": false
+    },
+    {
+      "id": "svc-logitech",
+      "category": "services",
+      "type": "service",
+      "title": "Logitech lighting service off",
+      "description": "Only needed if Windows itself should control Logitech lighting.",
+      "rating": "situational",
+      "recommended": true,
+      "services": [
+        {
+          "name": "logi_lamparray_service",
+          "default": "Automatic"
+        }
+      ],
+      "impact": 1,
+      "elite": false
+    },
+    {
+      "id": "tasks-quiet",
+      "category": "services",
+      "type": "script",
+      "script": "scripts/tasks-quiet.ps1",
+      "title": "Useless scheduled tasks off",
+      "description": "About 60 tasks for telemetry, diagnostics, feature tests, settings sync and family safety. Update, time and Defender tasks stay on.",
+      "rating": "situational",
+      "recommended": true,
+      "impact": 1,
+      "elite": true
+    },
+    {
+      "id": "autostart",
+      "category": "services",
+      "type": "script",
+      "script": "scripts/autostart.ps1",
+      "title": "No launchers at startup",
+      "description": "Epic, Riot, OneDrive and AMD Noise Suppression no longer start with Windows. For other programs use the Overview tab.",
+      "rating": "proven",
+      "recommended": true,
+      "impact": 1,
+      "elite": false
+    },
+    {
+      "id": "debloat-ads",
+      "category": "apps",
+      "type": "script",
+      "script": "scripts/debloat-ads.ps1",
+      "title": "Ad and bundled apps",
+      "description": "Solitaire, Candy Crush, Clipchamp, News, Weather, Bing, Tips, Office hub, Feedback Hub, Maps, To Do, Dev Home, Skype and preinstalled shortcuts such as TikTok and Disney+.",
+      "rating": "info",
+      "recommended": true,
+      "oneWay": true,
+      "impact": 1,
+      "elite": false
+    },
+    {
+      "id": "debloat-copilot",
+      "category": "apps",
+      "type": "script",
+      "script": "scripts/debloat-copilot.ps1",
+      "title": "Copilot and Widgets",
+      "description": "Removes the Copilot app and the widget board.",
+      "rating": "info",
+      "recommended": true,
+      "oneWay": true,
+      "impact": 1,
+      "elite": false
+    },
+    {
+      "id": "debloat-teams",
+      "category": "apps",
+      "type": "script",
+      "script": "scripts/debloat-teams.ps1",
+      "title": "Teams (personal) and new Outlook",
+      "description": "The preinstalled chat and mail apps. Microsoft Office is not affected.",
+      "rating": "info",
+      "recommended": true,
+      "oneWay": true,
+      "impact": 1,
+      "elite": false
+    },
+    {
+      "id": "debloat-phone",
+      "category": "apps",
+      "type": "script",
+      "script": "scripts/debloat-phone.ps1",
+      "title": "Phone Link",
+      "description": "Connects your phone to Windows and likes to run in the background.",
+      "rating": "info",
+      "recommended": false,
+      "oneWay": true,
+      "impact": 1,
+      "elite": false
+    },
+    {
+      "id": "debloat-media",
+      "category": "apps",
+      "type": "script",
+      "script": "scripts/debloat-media.ps1",
+      "title": "Small accessory apps",
+      "description": "Movies & TV, Sound Recorder, Clock, Quick Assist and Family Safety.",
+      "rating": "info",
+      "recommended": false,
+      "oneWay": true,
+      "impact": 0,
+      "elite": false
+    },
+    {
+      "id": "debloat-onedrive",
+      "category": "apps",
+      "type": "script",
+      "script": "scripts/debloat-onedrive.ps1",
+      "title": "OneDrive",
+      "description": "Make sure all files are uploaded first. Can be installed again at any time.",
+      "rating": "situational",
+      "recommended": false,
+      "oneWay": false,
+      "impact": 1,
+      "elite": false
+    },
+    {
+      "id": "debloat-xbox",
+      "category": "apps",
+      "type": "script",
+      "script": "scripts/debloat-xbox.ps1",
+      "title": "Xbox app and Game Bar",
+      "description": "Game Pass and some Microsoft Store games stop working without the Xbox app. Your sign-in and saves are kept.",
+      "rating": "risky",
+      "recommended": false,
+      "oneWay": true,
+      "impact": 1,
+      "elite": false
+    },
+    {
+      "id": "temp-files",
+      "category": "cleanup",
+      "type": "action",
+      "script": "scripts/temp-files.ps1",
+      "title": "Delete temporary files",
+      "description": "Empties the temp folders and old crash dumps. Files in use are skipped.",
+      "rating": "info",
+      "impact": 0,
+      "recommended": false,
+      "elite": false
+    },
+    {
+      "id": "shader-cache",
+      "category": "cleanup",
+      "type": "action",
+      "script": "scripts/shader-cache.ps1",
+      "title": "Clear shader cache",
+      "description": "Worth it after a graphics driver update or with new stutter. Games rebuild their shaders, so the first minutes can stutter more.",
+      "rating": "situational",
+      "impact": 1,
+      "recommended": false,
+      "elite": false
+    },
+    {
+      "id": "dism-cleanup",
+      "category": "cleanup",
+      "type": "action",
+      "script": "scripts/dism-cleanup.ps1",
+      "title": "Remove old Windows Update files",
+      "description": "Frees disk space. Takes a few minutes.",
+      "rating": "info",
+      "impact": 0,
+      "recommended": false,
+      "elite": false
+    },
+    {
+      "id": "telemetry",
+      "category": "privacy",
+      "type": "registry",
+      "title": "Diagnostic data at minimum",
+      "description": "Windows only sends the required minimum and stops asking for feedback.",
+      "rating": "info",
+      "recommended": true,
+      "entries": [
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "name": "AllowTelemetry",
+          "kind": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "name": "DoNotShowFeedbackNotifications",
+          "kind": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "name": "AllowDeviceNameInTelemetry",
+          "kind": "DWord",
+          "value": 0
+        }
+      ],
+      "impact": 1,
+      "elite": false,
+      "safe": true,
+      "reboot": true
+    },
+    {
+      "id": "suggestions",
+      "type": "registry",
+      "entries": [
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SilentInstalledAppsEnabled",
+          "kind": "DWord",
+          "value": 0,
+          "default": 1
+        },
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SystemPaneSuggestionsEnabled",
+          "kind": "DWord",
+          "value": 0,
+          "default": 1
+        },
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SoftLandingEnabled",
+          "kind": "DWord",
+          "value": 0,
+          "default": 1
+        },
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "RotatingLockScreenOverlayEnabled",
+          "kind": "DWord",
+          "value": 0,
+          "default": 1
+        },
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-310093Enabled",
+          "kind": "DWord",
+          "value": 0,
+          "default": 1
+        },
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-338388Enabled",
+          "kind": "DWord",
+          "value": 0,
+          "default": 1
+        },
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-338389Enabled",
+          "kind": "DWord",
+          "value": 0,
+          "default": 1
+        },
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-338393Enabled",
+          "kind": "DWord",
+          "value": 0,
+          "default": 1
+        },
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-353694Enabled",
+          "kind": "DWord",
+          "value": 0,
+          "default": 1
+        },
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-353696Enabled",
+          "kind": "DWord",
+          "value": 0,
+          "default": 1
+        },
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_IrisRecommendations",
+          "kind": "DWord",
+          "value": 0,
+          "default": 1
+        }
+      ],
+      "category": "privacy",
+      "rating": "info",
+      "impact": 1,
+      "recommended": true,
+      "elite": false,
+      "title": "No suggestions, no silent app installs",
+      "description": "Turns off ads and tips in Start, Settings and on the lock screen, and stops Windows from installing sponsored apps on its own.",
+      "safe": true,
+      "applies": "signout"
+    },
+    {
+      "id": "cloud-content",
+      "category": "privacy",
+      "type": "registry",
+      "title": "Consumer features off (policy)",
+      "description": "Blocks sponsored content by policy and hides \"Recommended\" in Start. Home and Pro only follow part of it, so use it together with the entry above.",
+      "rating": "info",
+      "recommended": true,
+      "entries": [
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableWindowsConsumerFeatures",
+          "kind": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableCloudOptimizedContent",
+          "kind": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableSoftLanding",
+          "kind": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableConsumerAccountStateContent",
+          "kind": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "HideRecommendedSection",
+          "kind": "DWord",
+          "value": 1
+        }
+      ],
+      "impact": 0,
+      "elite": false,
+      "applies": "signout"
+    },
+    {
+      "id": "typing-data",
+      "type": "registry",
+      "entries": [
+        {
+          "path": "HKCU\\Software\\Microsoft\\InputPersonalization",
+          "name": "RestrictImplicitTextCollection",
+          "kind": "DWord",
+          "value": 1,
+          "default": 0
+        },
+        {
+          "path": "HKCU\\Software\\Microsoft\\InputPersonalization",
+          "name": "RestrictImplicitInkCollection",
+          "kind": "DWord",
+          "value": 1,
+          "default": 0
+        },
+        {
+          "path": "HKCU\\Software\\Microsoft\\Input\\TIPC",
+          "name": "Enabled",
+          "kind": "DWord",
+          "value": 0,
+          "default": 1
+        },
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+          "name": "TailoredExperiencesWithDiagnosticDataEnabled",
+          "kind": "DWord",
+          "value": 0,
+          "default": 1
+        }
+      ],
+      "category": "privacy",
+      "rating": "info",
+      "impact": 0,
+      "recommended": true,
+      "elite": false,
+      "title": "Typing and handwriting data off",
+      "description": "Windows no longer learns from what you type and does not tailor tips to your diagnostic data.",
+      "safe": true,
+      "applies": "signout"
+    },
+    {
+      "id": "activity",
+      "category": "privacy",
+      "type": "registry",
+      "title": "Activity history off",
+      "description": "Windows no longer records which programs and files you opened.",
+      "rating": "info",
+      "recommended": true,
+      "entries": [
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "name": "EnableActivityFeed",
+          "kind": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "name": "PublishUserActivities",
+          "kind": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "name": "UploadUserActivities",
+          "kind": "DWord",
+          "value": 0
+        }
+      ],
+      "impact": 0,
+      "elite": false,
+      "safe": true,
+      "reboot": true
+    },
+    {
+      "id": "ad-id",
+      "category": "privacy",
+      "type": "registry",
+      "title": "Advertising ID off",
+      "description": "Apps no longer get an ID for personalized ads.",
+      "rating": "info",
+      "recommended": true,
+      "entries": [
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+          "name": "Enabled",
+          "kind": "DWord",
+          "value": 0,
+          "default": 1
+        }
+      ],
+      "impact": 0,
+      "elite": false,
+      "safe": true,
+      "applies": "signout"
+    },
+    {
+      "id": "bing",
+      "category": "privacy",
+      "type": "registry",
+      "title": "No web results in Start",
+      "description": "Search only finds local programs and files, and gets faster.",
+      "rating": "info",
+      "recommended": true,
+      "restartExplorer": true,
+      "entries": [
+        {
+          "path": "HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "DisableSearchBoxSuggestions",
+          "kind": "DWord",
+          "value": 1
+        }
+      ],
+      "impact": 0,
+      "elite": false
+    },
+    {
+      "id": "copilot",
+      "category": "privacy",
+      "type": "registry",
+      "title": "Copilot off",
+      "description": "Turns Copilot off by policy.",
+      "rating": "info",
+      "recommended": true,
+      "entries": [
+        {
+          "path": "HKCU\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+          "name": "TurnOffWindowsCopilot",
+          "kind": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+          "name": "TurnOffWindowsCopilot",
+          "kind": "DWord",
+          "value": 1
+        }
+      ],
+      "impact": 0,
+      "elite": false,
+      "applies": "signout"
+    },
+    {
+      "id": "recall",
+      "category": "privacy",
+      "type": "registry",
+      "title": "Recall off",
+      "description": "No screen snapshots. Only matters on Copilot+ PCs.",
+      "rating": "info",
+      "recommended": true,
+      "entries": [
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "name": "DisableAIDataAnalysis",
+          "kind": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "name": "AllowRecallEnablement",
+          "kind": "DWord",
+          "value": 0
+        }
+      ],
+      "impact": 0,
+      "elite": false,
+      "reboot": true
+    },
+    {
+      "id": "edge",
+      "category": "privacy",
+      "type": "registry",
+      "title": "Edge stays closed",
+      "description": "No preloading, no background mode, no sidebar and no Copilot in Edge.",
+      "rating": "info",
+      "recommended": true,
+      "entries": [
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "StartupBoostEnabled",
+          "kind": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "BackgroundModeEnabled",
+          "kind": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "HubsSidebarEnabled",
+          "kind": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "CopilotPageContext",
+          "kind": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "NewTabPageBingChatEnabled",
+          "kind": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "ComposeInlineEnabled",
+          "kind": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "HideFirstRunExperience",
+          "kind": "DWord",
+          "value": 1
+        }
+      ],
+      "impact": 1,
+      "elite": false,
+      "applies": "nextstart"
+    },
+    {
+      "id": "location",
+      "category": "privacy",
+      "type": "registry",
+      "title": "Location off",
+      "description": "No app may read your location. Automatic time zone stops working.",
+      "rating": "info",
+      "recommended": false,
+      "entries": [
+        {
+          "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+          "name": "Value",
+          "kind": "String",
+          "value": "Deny",
+          "default": "Allow"
+        }
+      ],
+      "impact": 0,
+      "elite": false
+    },
+    {
+      "id": "autologger",
+      "category": "privacy",
+      "type": "script",
+      "script": "scripts/autologger.ps1",
+      "title": "Diagnostic recordings off",
+      "description": "Stops 21 trace sessions that Windows records in the background from boot. Event Viewer and Defender are not touched.",
+      "rating": "situational",
+      "recommended": true,
+      "impact": 1,
+      "reboot": true,
+      "elite": true
+    },
+    {
+      "id": "file-ext",
+      "category": "explorer",
+      "type": "registry",
+      "title": "Show file extensions",
+      "description": "Shows .exe, .zip and others, so \"picture.jpg.exe\" cannot fool you.",
+      "rating": "info",
+      "recommended": true,
+      "restartExplorer": true,
+      "entries": [
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "HideFileExt",
+          "kind": "DWord",
+          "value": 0,
+          "default": 1
+        }
+      ],
+      "impact": 0,
+      "elite": false
+    },
+    {
+      "id": "classic-menu",
+      "category": "explorer",
+      "type": "registry",
+      "title": "Classic right-click menu",
+      "description": "The full menu at once, without \"Show more options\".",
+      "rating": "info",
+      "recommended": true,
+      "restartExplorer": true,
+      "entries": [
+        {
+          "path": "HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32",
+          "name": "",
+          "kind": "String",
+          "value": "",
+          "removeKeyOnUndo": "HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}"
+        }
+      ],
+      "impact": 0,
+      "elite": false
+    },
+    {
+      "id": "end-task",
+      "category": "explorer",
+      "type": "registry",
+      "title": "\"End task\" in the taskbar",
+      "description": "Right-click a program in the taskbar to kill it. Handy when a game hangs.",
+      "rating": "info",
+      "recommended": true,
+      "entries": [
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+          "name": "TaskbarEndTask",
+          "kind": "DWord",
+          "value": 1
+        }
+      ],
+      "impact": 0,
+      "elite": false
+    },
+    {
+      "id": "this-pc",
+      "type": "registry",
+      "entries": [
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "LaunchTo",
+          "kind": "DWord",
+          "value": 1,
+          "default": 2
+        }
+      ],
+      "restartExplorer": true,
+      "category": "explorer",
+      "rating": "info",
+      "impact": 0,
+      "recommended": true,
+      "elite": false,
+      "title": "Explorer opens This PC",
+      "description": "Shows your drives instead of recent files."
+    },
+    {
+      "id": "folder-type",
+      "type": "registry",
+      "entries": [
+        {
+          "path": "HKCU\\Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell\\Bags\\AllFolders\\Shell",
+          "name": "FolderType",
+          "kind": "String",
+          "value": "NotSpecified"
+        }
+      ],
+      "restartExplorer": true,
+      "category": "explorer",
+      "rating": "info",
+      "impact": 0,
+      "recommended": true,
+      "elite": false,
+      "title": "Faster folders",
+      "description": "Explorer stops guessing the content type of every folder. Big download folders open noticeably faster."
+    },
+    {
+      "id": "taskbar-clean",
+      "type": "registry",
+      "entries": [
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "name": "SearchboxTaskbarMode",
+          "kind": "DWord",
+          "value": 0,
+          "default": 2
+        },
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ShowTaskViewButton",
+          "kind": "DWord",
+          "value": 0,
+          "default": 1
+        }
+      ],
+      "restartExplorer": true,
+      "category": "explorer",
+      "rating": "info",
+      "impact": 0,
+      "recommended": false,
+      "elite": false,
+      "title": "Clean taskbar",
+      "description": "Hides the search box and the Task View button. The Windows key and Windows+Tab still work."
+    },
+    {
+      "id": "widgets",
+      "category": "explorer",
+      "type": "registry",
+      "title": "Widgets off",
+      "description": "Removes the news and weather board and its background process.",
+      "rating": "info",
+      "recommended": true,
+      "entries": [
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh",
+          "name": "AllowNewsAndInterests",
+          "kind": "DWord",
+          "value": 0
+        }
+      ],
+      "impact": 1,
+      "elite": false,
+      "applies": "signout"
+    },
+    {
+      "id": "dark-mode",
+      "type": "registry",
+      "entries": [
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "name": "AppsUseLightTheme",
+          "kind": "DWord",
+          "value": 0,
+          "default": 1
+        },
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "name": "SystemUsesLightTheme",
+          "kind": "DWord",
+          "value": 0,
+          "default": 1
+        }
+      ],
+      "category": "effects",
+      "rating": "info",
+      "impact": 0,
+      "recommended": false,
+      "elite": false,
+      "title": "Dark mode",
+      "description": "Dark design for Windows and apps."
+    },
+    {
+      "id": "transparency",
+      "category": "effects",
+      "type": "registry",
+      "title": "Transparency off",
+      "description": "Less work for the desktop, no blur behind windows.",
+      "rating": "situational",
+      "recommended": true,
+      "entries": [
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "name": "EnableTransparency",
+          "kind": "DWord",
+          "value": 0,
+          "default": 1
+        }
+      ],
+      "impact": 1,
+      "elite": false
+    },
+    {
+      "id": "menu-delay",
+      "category": "effects",
+      "type": "registry",
+      "title": "Menus without delay",
+      "description": "Submenus open instantly instead of after 0.4 seconds.",
+      "rating": "info",
+      "recommended": true,
+      "entries": [
+        {
+          "path": "HKCU\\Control Panel\\Desktop",
+          "name": "MenuShowDelay",
+          "kind": "String",
+          "value": "0",
+          "default": "400"
+        }
+      ],
+      "impact": 0,
+      "elite": false,
+      "safe": true,
+      "applies": "signout"
+    },
+    {
+      "id": "animations",
+      "category": "effects",
+      "type": "registry",
+      "title": "Window animations off",
+      "description": "Windows snap instead of sliding. Makes no difference in games.",
+      "rating": "info",
+      "recommended": false,
+      "entries": [
+        {
+          "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "TaskbarAnimations",
+          "kind": "DWord",
+          "value": 0,
+          "default": 1
+        },
+        {
+          "path": "HKCU\\Control Panel\\Desktop\\WindowMetrics",
+          "name": "MinAnimate",
+          "kind": "String",
+          "value": "0",
+          "default": "1"
+        }
+      ],
+      "impact": 0,
+      "elite": false,
+      "applies": "signout"
+    },
+    {
+      "id": "check-refresh",
+      "type": "check",
+      "script": "scripts/check-refresh.ps1",
+      "category": "graphics",
+      "rating": "info",
+      "impact": 4,
+      "recommended": false,
+      "elite": false,
+      "title": "Monitor at its highest refresh rate",
+      "description": "Windows sometimes falls back to 60 Hz after driver updates. Change it under Settings, Display, Advanced display."
+    },
+    {
+      "id": "check-rebar",
+      "type": "check",
+      "script": "scripts/check-rebar.ps1",
+      "category": "graphics",
+      "rating": "info",
+      "impact": 3,
+      "recommended": false,
+      "elite": false,
+      "title": "Resizable BAR on",
+      "description": "The CPU can reach the whole graphics memory. Worth several percent FPS on Radeon cards. Set it in the BIOS together with Above 4G Decoding."
+    },
+    {
+      "id": "check-pcie",
+      "type": "check",
+      "script": "scripts/check-pcie.ps1",
+      "category": "graphics",
+      "rating": "info",
+      "impact": 2,
+      "recommended": false,
+      "elite": false,
+      "title": "Graphics card on all PCIe lanes",
+      "description": "Fewer lanes than supported usually means the wrong slot, a riser cable or a badly seated card."
+    },
+    {
+      "id": "check-expo",
+      "category": "ram",
+      "type": "check",
+      "script": "scripts/check-expo.ps1",
+      "title": "EXPO or XMP active",
+      "description": "Without it memory runs at a slow default speed. Turn it on in the BIOS. It mostly helps the 1 % lows.",
+      "rating": "info",
+      "impact": 4,
+      "recommended": false,
+      "elite": false
+    },
+    {
+      "id": "check-uclk",
+      "category": "ram",
+      "type": "check",
+      "script": "scripts/check-uclk.ps1",
+      "title": "Memory controller 1:1",
+      "description": "UCLK should equal MCLK on AM5. Windows cannot read it, so check it with ZenTimings.",
+      "rating": "info",
+      "impact": 3,
+      "recommended": false,
+      "elite": false
+    },
+    {
+      "id": "check-dualchannel",
+      "category": "ram",
+      "type": "check",
+      "script": "scripts/check-dualchannel.ps1",
+      "title": "Dual channel",
+      "description": "Two memory modules in the right slots, usually the second and fourth from the CPU.",
+      "rating": "info",
+      "impact": 4,
+      "recommended": false,
+      "elite": false
+    },
+    {
+      "id": "check-usb",
+      "category": "platform",
+      "type": "check",
+      "script": "scripts/check-usb.ps1",
+      "title": "Mouse and keyboard plugged in directly",
+      "description": "On the PC itself instead of a hub or monitor. On AM5 boards USB ports of the CPU are best.",
+      "rating": "info",
+      "impact": 2,
+      "recommended": false,
+      "elite": false
+    },
+    {
+      "id": "check-ssd",
+      "type": "check",
+      "script": "scripts/check-ssd.ps1",
+      "category": "platform",
+      "rating": "info",
+      "impact": 2,
+      "recommended": false,
+      "elite": false,
+      "title": "Windows drive healthy",
+      "description": "TRIM on and at least 10 % free. Full SSDs get slow and cause loading stutter."
+    },
+    {
+      "id": "check-pagefile",
+      "category": "platform",
+      "type": "check",
+      "script": "scripts/check-pagefile.ps1",
+      "title": "Page file on",
+      "description": "Without a page file some games stutter or crash, even with plenty of RAM.",
+      "rating": "info",
+      "impact": 2,
+      "recommended": false,
+      "elite": false
+    },
+    {
+      "id": "check-hpet",
+      "category": "platform",
+      "type": "check",
+      "script": "scripts/check-hpet.ps1",
+      "title": "HPET not forced",
+      "description": "An old tweak (useplatformclock) forces a slow clock and costs FPS. It should not be set.",
+      "rating": "info",
+      "impact": 2,
+      "recommended": false,
+      "elite": false
+    },
+    {
+      "id": "check-bios",
+      "category": "platform",
+      "type": "check",
+      "script": "scripts/check-bios.ps1",
+      "title": "BIOS is recent",
+      "description": "Older than 12 months: look for an update. On AM5 they often improve memory stability.",
+      "rating": "info",
+      "impact": 1,
+      "recommended": false,
+      "elite": false
+    },
+    {
+      "id": "check-profile",
+      "category": "profile",
+      "type": "check",
+      "script": "scripts/check-profile.ps1",
+      "title": "Latency profile check",
+      "description": "Compares the most important settings with a fully tuned system. Open points are hints, not errors.",
+      "rating": "info",
+      "impact": 0,
+      "recommended": false,
+      "elite": false
+    },
+    {
+      "id": "kernel-timers",
+      "category": "timer-expert",
+      "type": "registry",
+      "title": "Kernel timer tuning",
+      "description": "Handles timer expirations on one core and drops extra checks. Undocumented and without public measurements, so compare for yourself.",
+      "rating": "situational",
+      "impact": 1,
+      "reboot": true,
+      "elite": true,
+      "entries": [
+        {
+          "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel",
+          "name": "SerializeTimerExpiration",
+          "kind": "DWord",
+          "value": 2
+        },
+        {
+          "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel",
+          "name": "EnablePerCpuClockTickScheduling",
+          "kind": "DWord",
+          "value": 2
+        },
+        {
+          "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel",
+          "name": "TimerCheckFlags",
+          "kind": "DWord",
+          "value": 0
+        }
+      ],
+      "recommended": false
+    },
+    {
+      "id": "timer-coalescing",
+      "category": "timer-expert",
+      "type": "script",
+      "script": "scripts/timer-coalescing.ps1",
+      "title": "Timer coalescing off",
+      "description": "Windows no longer bundles timers to save power. Undocumented, effect not measured.",
+      "rating": "situational",
+      "impact": 1,
+      "reboot": true,
+      "elite": true,
+      "recommended": false
+    },
+    {
+      "id": "cpu-idle",
+      "category": "timer-expert",
+      "type": "script",
+      "script": "scripts/cpu-idle.ps1",
+      "title": "CPU never sleeps",
+      "description": "All cores stay awake permanently. Removes wake-up delays but costs heat and boost clock. Bad with SMT and on X3D chips, not recommended for permanent use.",
+      "rating": "risky",
+      "recommended": false,
+      "impact": 1,
+      "elite": false
+    },
+    {
+      "id": "svc-aggro",
+      "category": "services-expert",
+      "type": "service",
+      "title": "111 more services off",
+      "description": "Permanent version of what game mode does temporarily. Notifications, Wi-Fi, Remote Desktop, File History, smart cards and Edge updates stop working. Firewall, Defender, updates and Store stay on. Try game mode first.",
+      "rating": "risky",
+      "impact": 2,
+      "reboot": true,
+      "elite": false,
+      "services": [
+        {
+          "name": "PolicyAgent",
+          "default": "Manual"
+        },
+        {
+          "name": "DsSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "TermService",
+          "default": "Manual"
+        },
+        {
+          "name": "UmRdpService",
+          "default": "Manual"
+        },
+        {
+          "name": "SessionEnv",
+          "default": "Manual"
+        },
+        {
+          "name": "ucpd",
+          "default": "System"
+        },
+        {
+          "name": "ShellHWDetection",
+          "default": "Automatic"
+        },
+        {
+          "name": "CertPropSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "RmSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "WpnService",
+          "default": "Automatic"
+        },
+        {
+          "name": "WpnUserService",
+          "default": "Automatic"
+        },
+        {
+          "name": "WlanSvc",
+          "default": "Automatic"
+        },
+        {
+          "name": "ScDeviceEnum",
+          "default": "Manual"
+        },
+        {
+          "name": "TroubleshootingSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "SharedAccess",
+          "default": "Manual"
+        },
+        {
+          "name": "SCPolicySvc",
+          "default": "Manual"
+        },
+        {
+          "name": "SCardSvr",
+          "default": "Manual"
+        },
+        {
+          "name": "RpcLocator",
+          "default": "Manual"
+        },
+        {
+          "name": "TieringEngineService",
+          "default": "Manual"
+        },
+        {
+          "name": "SEMgrSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "TapiSrv",
+          "default": "Manual"
+        },
+        {
+          "name": "svsvc",
+          "default": "Manual"
+        },
+        {
+          "name": "SensorDataService",
+          "default": "Manual"
+        },
+        {
+          "name": "SensorService",
+          "default": "Manual"
+        },
+        {
+          "name": "SensrSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "SNMPTrap",
+          "default": "Manual"
+        },
+        {
+          "name": "SmsRouter",
+          "default": "Manual"
+        },
+        {
+          "name": "smphost",
+          "default": "Manual"
+        },
+        {
+          "name": "SDRSVC",
+          "default": "Manual"
+        },
+        {
+          "name": "upnphost",
+          "default": "Manual"
+        },
+        {
+          "name": "vmickvpexchange",
+          "default": "Manual"
+        },
+        {
+          "name": "vmicguestinterface",
+          "default": "Manual"
+        },
+        {
+          "name": "vmicheartbeat",
+          "default": "Manual"
+        },
+        {
+          "name": "vmicrdv",
+          "default": "Manual"
+        },
+        {
+          "name": "vmicshutdown",
+          "default": "Manual"
+        },
+        {
+          "name": "vmictimesync",
+          "default": "Manual"
+        },
+        {
+          "name": "vmicvmsession",
+          "default": "Manual"
+        },
+        {
+          "name": "vmicvss",
+          "default": "Manual"
+        },
+        {
+          "name": "WinRM",
+          "default": "Manual"
+        },
+        {
+          "name": "wisvc",
+          "default": "Manual"
+        },
+        {
+          "name": "wlpasvc",
+          "default": "Manual"
+        },
+        {
+          "name": "WManSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "wmiApSrv",
+          "default": "Manual"
+        },
+        {
+          "name": "WMPNetworkSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "workfolderssvc",
+          "default": "Manual"
+        },
+        {
+          "name": "WpcMonSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "WwanSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "WiaRpc",
+          "default": "Manual"
+        },
+        {
+          "name": "WFDSConMgrSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "wercplsupport",
+          "default": "Manual"
+        },
+        {
+          "name": "WEPHOSTSVC",
+          "default": "Manual"
+        },
+        {
+          "name": "refsdedupsvc",
+          "default": "Manual"
+        },
+        {
+          "name": "WarpJITSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "wbengine",
+          "default": "Manual"
+        },
+        {
+          "name": "wcncsvc",
+          "default": "Manual"
+        },
+        {
+          "name": "WdiSystemHost",
+          "default": "Manual"
+        },
+        {
+          "name": "WebClient",
+          "default": "Manual"
+        },
+        {
+          "name": "Wecsvc",
+          "default": "Manual"
+        },
+        {
+          "name": "WalletService",
+          "default": "Manual"
+        },
+        {
+          "name": "AarSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "QWAVE",
+          "default": "Manual"
+        },
+        {
+          "name": "DevicePickerUserSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "DevicesFlowUserSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "diagsvc",
+          "default": "Manual"
+        },
+        {
+          "name": "DisplayEnhancementService",
+          "default": "Manual"
+        },
+        {
+          "name": "DmEnrollmentSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "dcsvc",
+          "default": "Manual"
+        },
+        {
+          "name": "dot3svc",
+          "default": "Manual"
+        },
+        {
+          "name": "Eaphost",
+          "default": "Manual"
+        },
+        {
+          "name": "edgeupdate",
+          "default": "Manual"
+        },
+        {
+          "name": "edgeupdatem",
+          "default": "Manual"
+        },
+        {
+          "name": "EFS",
+          "default": "Manual"
+        },
+        {
+          "name": "fdPHost",
+          "default": "Manual"
+        },
+        {
+          "name": "FDResPub",
+          "default": "Manual"
+        },
+        {
+          "name": "fhsvc",
+          "default": "Manual"
+        },
+        {
+          "name": "ConsentUxUserSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "CloudBackupRestoreSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "ADPSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "ALG",
+          "default": "Manual"
+        },
+        {
+          "name": "AppMgmt",
+          "default": "Manual"
+        },
+        {
+          "name": "autotimesvc",
+          "default": "Manual"
+        },
+        {
+          "name": "AxInstSV",
+          "default": "Manual"
+        },
+        {
+          "name": "BcastDVRUserService",
+          "default": "Manual"
+        },
+        {
+          "name": "GraphicsPerfSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "OneSyncSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "P9RdrService",
+          "default": "Manual"
+        },
+        {
+          "name": "PeerDistSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "Netlogon",
+          "default": "Manual"
+        },
+        {
+          "name": "PenService",
+          "default": "Manual"
+        },
+        {
+          "name": "PhoneSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "PimIndexMaintenanceSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "pla",
+          "default": "Manual"
+        },
+        {
+          "name": "PushToInstall",
+          "default": "Manual"
+        },
+        {
+          "name": "PerfHost",
+          "default": "Manual"
+        },
+        {
+          "name": "NcdAutoSetup",
+          "default": "Manual"
+        },
+        {
+          "name": "NcaSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "hpatchmon",
+          "default": "Manual"
+        },
+        {
+          "name": "HvHost",
+          "default": "Manual"
+        },
+        {
+          "name": "icssvc",
+          "default": "Manual"
+        },
+        {
+          "name": "IpxlatCfgSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "lltdsvc",
+          "default": "Manual"
+        },
+        {
+          "name": "LocalKdc",
+          "default": "Manual"
+        },
+        {
+          "name": "LxpSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "McmSvc",
+          "default": "Manual"
+        },
+        {
+          "name": "McpManagementService",
+          "default": "Manual"
+        },
+        {
+          "name": "MessagingService",
+          "default": "Manual"
+        },
+        {
+          "name": "MSiSCSI",
+          "default": "Manual"
+        },
+        {
+          "name": "NaturalAuthentication",
+          "default": "Manual"
+        },
+        {
+          "name": "RasAuto",
+          "default": "Manual"
+        },
+        {
+          "name": "WdiServiceHost",
+          "default": "Manual"
+        },
+        {
+          "name": "DPS",
+          "default": "Manual"
+        }
+      ],
+      "recommended": false
+    },
+    {
+      "id": "svc-bluetooth",
+      "category": "services-expert",
+      "type": "service",
+      "title": "Bluetooth off",
+      "description": "Disables Bluetooth completely, including wireless controllers and headsets.",
+      "rating": "risky",
+      "recommended": false,
+      "impact": 1,
+      "reboot": true,
+      "services": [
+        {
+          "name": "BTHPORT",
+          "default": "Manual"
+        },
+        {
+          "name": "BTHUSB",
+          "default": "Manual"
+        },
+        {
+          "name": "BthEnum",
+          "default": "Manual"
+        },
+        {
+          "name": "BthLEEnum",
+          "default": "Manual"
+        },
+        {
+          "name": "BthMini",
+          "default": "Manual"
+        },
+        {
+          "name": "BthA2dp",
+          "default": "Manual"
+        },
+        {
+          "name": "BthHFEnum",
+          "default": "Manual"
+        },
+        {
+          "name": "HidBth",
+          "default": "Manual"
+        },
+        {
+          "name": "RFCOMM",
+          "default": "Manual"
+        },
+        {
+          "name": "Microsoft_Bluetooth_AvrcpTransport",
+          "default": "Manual"
+        },
+        {
+          "name": "BTHMODEM",
+          "default": "Manual"
+        }
+      ],
+      "elite": false
+    },
+    {
+      "id": "svc-print",
+      "category": "services-expert",
+      "type": "service",
+      "title": "Printing off",
+      "description": "This PC can no longer print, not even to PDF.",
+      "rating": "risky",
+      "recommended": false,
+      "services": [
+        {
+          "name": "Spooler",
+          "default": "Automatic"
+        },
+        {
+          "name": "PrintNotify",
+          "default": "Manual"
+        }
+      ],
+      "impact": 0,
+      "elite": false
+    },
+    {
+      "id": "svc-server",
+      "category": "services-expert",
+      "type": "service",
+      "title": "File sharing off",
+      "description": "Other devices can no longer open shared folders on this PC.",
+      "rating": "risky",
+      "recommended": false,
+      "services": [
+        {
+          "name": "LanmanServer",
+          "default": "Automatic"
+        }
+      ],
+      "impact": 0,
+      "elite": false
+    },
+    {
+      "id": "svc-hello",
+      "category": "services-expert",
+      "type": "service",
+      "title": "Windows Hello biometrics off",
+      "description": "No sign-in by face or fingerprint. The PIN keeps working.",
+      "rating": "risky",
+      "recommended": false,
+      "services": [
+        {
+          "name": "WbioSrvc",
+          "default": "Manual"
+        }
+      ],
+      "impact": 0,
+      "elite": false
+    },
+    {
+      "id": "svc-diag",
+      "category": "services-expert",
+      "type": "service",
+      "title": "Troubleshooting services off",
+      "description": "Windows no longer diagnoses problems or reports crashes. Makes errors harder to find.",
+      "rating": "risky",
+      "recommended": false,
+      "services": [
+        {
+          "name": "DPS",
+          "default": "Automatic"
+        },
+        {
+          "name": "WerSvc",
+          "default": "Manual"
+        }
+      ],
+      "impact": 0,
+      "elite": false
+    },
+    {
+      "id": "ifeo-repair",
+      "category": "repairs",
+      "type": "script",
+      "script": "scripts/ifeo-repair.ps1",
+      "title": "Remove odd priorities from Windows processes",
+      "description": "Tweak packs like to set csrss to realtime or svchost to low, which upsets the scheduler. Priorities set by this tool stay.",
+      "rating": "proven",
+      "recommended": true,
+      "impact": 1,
+      "reboot": true,
+      "elite": false,
+      "safe": true
+    },
+    {
+      "id": "layers-repair",
+      "category": "repairs",
+      "type": "script",
+      "script": "scripts/layers-repair.ps1",
+      "title": "Remove compatibility flags from games",
+      "description": "Windows sometimes marks games with old compatibility modes that cost performance. The CS2 fullscreen setting stays.",
+      "rating": "proven",
+      "recommended": true,
+      "impact": 1,
+      "elite": false,
+      "applies": "nextstart"
+    },
+    {
+      "id": "large-cache",
+      "category": "repairs",
+      "type": "registry",
+      "title": "File cache back to desktop mode",
+      "description": "Undoes a harmful tweak (LargeSystemCache = 1) that is meant for file servers. This is already the Windows default.",
+      "rating": "proven",
+      "recommended": true,
+      "reboot": true,
+      "entries": [
+        {
+          "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+          "name": "LargeSystemCache",
+          "kind": "DWord",
+          "value": 0,
+          "default": 0
+        }
+      ],
+      "impact": 0,
+      "elite": false,
+      "safe": true
+    },
+    {
+      "id": "fth-reset",
+      "category": "repairs",
+      "type": "action",
+      "script": "scripts/fth-reset.ps1",
+      "title": "Clear the crash list",
+      "description": "Games that crashed several times keep running with a slower memory manager. This removes them from the list.",
+      "rating": "proven",
+      "impact": 1,
+      "elite": false,
+      "recommended": false
+    },
+    {
+      "id": "nagle",
+      "category": "placebos",
+      "type": "script",
+      "script": "scripts/nagle.ps1",
+      "title": "Nagle algorithm off",
+      "description": "Only affects TCP. CS2, Valorant and almost all shooters use UDP, so nothing changes in the game.",
+      "rating": "placebo",
+      "recommended": false,
+      "impact": 0,
+      "elite": false,
+      "reboot": true
+    },
+    {
+      "id": "mouse-queue",
+      "category": "placebos",
+      "type": "registry",
+      "title": "Smaller mouse and keyboard buffers",
+      "description": "Often recommended, no measurable effect. Values that are too small can swallow input.",
+      "rating": "placebo",
+      "recommended": false,
+      "reboot": true,
+      "entries": [
+        {
+          "path": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\mouclass\\Parameters",
+          "name": "MouseDataQueueSize",
+          "kind": "DWord",
+          "value": 20,
+          "default": 100
+        },
+        {
+          "path": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\kbdclass\\Parameters",
+          "name": "KeyboardDataQueueSize",
+          "kind": "DWord",
+          "value": 20,
+          "default": 100
+        }
+      ],
+      "impact": 0,
+      "elite": false
+    },
+    {
+      "id": "gpu-power",
+      "category": "placebos",
+      "type": "script",
+      "script": "scripts/gpu-power.ps1",
+      "title": "AMD card always at full clock",
+      "description": "74 driver values against power saving, including ULPS, clock gating and power gating. They date from older Radeon cards, no gain is proven on RX 5000 and newer.",
+      "rating": "placebo",
+      "recommended": false,
+      "impact": 0,
+      "reboot": true,
+      "elite": false
+    }
+  ]
+}
