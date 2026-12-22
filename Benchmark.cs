@@ -30,6 +30,7 @@ public class BenchStore
     public List<BenchRun> Runs { get; set; } = new();
     public string BaselineAuto { get; set; }     // ids of the runs the others are compared with
     public string BaselineGame { get; set; }
+    public string Game { get; set; }             // process picked by the user for "In my game", null = find it automatically
 }
 
 /// Records frame times of the running game with PresentMon (Intel, MIT licence): Windows tracing only, nothing is injected into the game.
@@ -96,14 +97,78 @@ public class Benchmark
         "StartMenuExperienceHost", "ShellExperienceHost", "ApplicationFrameHost", "SystemSettings", "RadeonSoftware", "POWERPNT", "mstsc", "ScreenClippingHost", "SnippingTool"
     };
 
+    [DllImport("user32.dll")] static extern bool GetClipCursor(out RECT r);
+    [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
+    [DllImport("user32.dll")] static extern IntPtr GetDC(IntPtr h);
+    [DllImport("user32.dll")] static extern int ReleaseDC(IntPtr h, IntPtr dc);
+    [DllImport("user32.dll")] static extern bool DrawIconEx(IntPtr dc, int x, int y, IntPtr icon, int w, int h, int step, IntPtr brush, int flags);
+    [DllImport("gdi32.dll")] static extern IntPtr CreateCompatibleDC(IntPtr dc);
+    [DllImport("gdi32.dll")] static extern bool DeleteDC(IntPtr dc);
+    [DllImport("gdi32.dll")] static extern IntPtr SelectObject(IntPtr dc, IntPtr o);
+    [DllImport("gdi32.dll")] static extern bool DeleteObject(IntPtr o);
+    [DllImport("gdi32.dll")] static extern IntPtr CreateDIBSection(IntPtr dc, ref BITMAPINFO i, int use, out IntPtr bits, IntPtr section, int offset);
+    [StructLayout(LayoutKind.Sequential)] struct BITMAPINFO { public int Size, Width, Height; public short Planes, Bits; public int Compression, ImageSize, X, Y, Used, Important, Colors; }
+
+    static string _pointer = "";   // for the log
+
+    /// Games hide the pointer in different ways: switched off, no picture, an empty picture (SDL, used by CS2), or locked to one spot.
     static bool CursorHidden()
     {
         var c = new CURSORINFO { Size = Marshal.SizeOf<CURSORINFO>() };
-        return GetCursorInfo(ref c) && c.Flags == 0;
+        if (!GetCursorInfo(ref c)) return false;
+        bool locked = GetClipCursor(out var r) && r.R - r.L <= 100 && r.B - r.T <= 100;
+        bool blank = c.Cursor != IntPtr.Zero && IsBlank(c.Cursor);
+        _pointer = c.Flags == 0 ? "off" : c.Cursor == IntPtr.Zero ? "none" : blank ? "empty" : locked ? "locked" : "visible";
+        return _pointer != "visible";
+    }
+
+    static (IntPtr Cursor, bool Blank) _blank;
+
+    /// Draws the pointer on a gray picture. If nothing changes, it is invisible.
+    public static bool IsBlank(IntPtr cursor)
+    {
+        if (_blank.Cursor == cursor) return _blank.Blank;
+        const int n = 64, gray = 0x808080;
+        bool same = false;
+        IntPtr screen = GetDC(IntPtr.Zero), dc = CreateCompatibleDC(screen);
+        var bi = new BITMAPINFO { Size = 40, Width = n, Height = -n, Planes = 1, Bits = 32 };
+        IntPtr bmp = CreateDIBSection(dc, ref bi, 0, out var bits, IntPtr.Zero, 0);
+        if (bmp != IntPtr.Zero)
+        {
+            var old = SelectObject(dc, bmp);
+            var px = Enumerable.Repeat(gray, n * n).ToArray();
+            Marshal.Copy(px, 0, bits, px.Length);
+            if (DrawIconEx(dc, 0, 0, cursor, n, n, 0, IntPtr.Zero, 3))
+            {
+                Marshal.Copy(bits, px, 0, px.Length);
+                same = px.All(p => (p & 0xFFFFFF) == gray);
+            }
+            SelectObject(dc, old); DeleteObject(bmp);
+        }
+        DeleteDC(dc); ReleaseDC(IntPtr.Zero, screen);
+        _blank = (cursor, same);
+        return same;
+    }
+
+    /// Running programs with a window, games first. For choosing one by hand.
+    public static List<(string Name, bool Game)> Programs()
+    {
+        var found = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
+        int me = Process.GetCurrentProcess().SessionId;
+        foreach (var p in Process.GetProcesses())
+            using (p)
+                try
+                {
+                    if (p.SessionId != me || p.ProcessName is "ViloTweaks" or "explorer" or "TextInputHost" or "ApplicationFrameHost" || p.MainWindowHandle == IntPtr.Zero || !IsWindowVisible(p.MainWindowHandle)) continue;
+                    found[p.ProcessName] = found.GetValueOrDefault(p.ProcessName) || (GameMode.IsGame(p) && !NoGames.Contains(p.ProcessName, StringComparer.OrdinalIgnoreCase));
+                }
+                catch { }
+        return found.OrderByDescending(f => f.Value).ThenBy(f => f.Key, StringComparer.OrdinalIgnoreCase).Select(f => (f.Key, f.Value)).ToList();
     }
 
     /// Game in front: started from a game library, or any other program that fills the whole monitor.
-    static (int Pid, string Name) ForegroundGame()
+    /// If the user has picked a program, only that one counts.
+    static (int Pid, string Name) ForegroundGame(string picked)
     {
         var h = GetForegroundWindow();
         if (h == IntPtr.Zero) return default;
@@ -111,6 +176,7 @@ public class Benchmark
         try
         {
             using var p = Process.GetProcessById(pid);
+            if (picked != null) return p.ProcessName.Equals(picked, StringComparison.OrdinalIgnoreCase) ? (pid, p.ProcessName) : default;
             if (NoGames.Contains(p.ProcessName, StringComparer.OrdinalIgnoreCase)) return default;
             if (GameMode.IsGame(p)) return (pid, p.ProcessName);
             var mi = new MONITORINFO { Size = Marshal.SizeOf<MONITORINFO>() };
@@ -129,7 +195,7 @@ public class Benchmark
         Directory.CreateDirectory(Dir);
         while (Environment.TickCount64 < 180_000)   // right after a start Windows is still busy, the result would be worse than it is
         {
-            status($"Windows is still starting. The test begins in {(180_000 - Environment.TickCount64) / 1000} seconds.");
+            status($"The PC was started less than 3 minutes ago and may still be loading programs. The test begins in {(180_000 - Environment.TickCount64) / 1000} seconds.");
             await Task.Delay(1000, ct);
         }
         for (int i = 3; i > 0; i--) { status($"The test starts in {i}. Please do not touch mouse and keyboard, Esc cancels."); await Task.Delay(1000, ct); }
@@ -164,7 +230,7 @@ public class Benchmark
     static double NowMs => Stopwatch.GetTimestamp() * 1000.0 / Stopwatch.Frequency;   // same clock as PresentMon --qpc_time_ms
 
     /// Waits for a game, records until enough seconds of real play are there and returns the result. testPid skips the detection.
-    public static async Task<BenchRun> Record(string presentMon, Action<string> status, CancellationToken ct, int testPid = 0, double seconds = TargetSeconds)
+    public static async Task<BenchRun> Record(string presentMon, Action<string> status, CancellationToken ct, int testPid = 0, double seconds = TargetSeconds, string picked = null, Action<string> note = null)
     {
         Directory.CreateDirectory(Dir);
         string csv = Path.Combine(Dir, "bench-" + Guid.NewGuid().ToString("N")[..8] + ".csv");
@@ -177,12 +243,13 @@ public class Benchmark
         var parts = new List<(double From, double To)>();
         try
         {
-            status("Waiting for a game. Start it and play as usual.");
+            string wait = picked == null ? "Waiting for a game. Start it and play as usual." : $"Waiting for {picked}. Switch to it and play as usual.";
+            status(wait);
             while (true)
             {
                 await Task.Delay(250, ct);
                 double now = NowMs, dt = Math.Min(1, (now - last) / 1000); last = now;
-                var g = testPid > 0 ? (testPid, "test") : ForegroundGame();
+                var g = testPid > 0 ? (testPid, "test") : ForegroundGame(picked);
                 if (pm != null && pm.HasExited)
                 {
                     if (play) { parts.Add((from, now)); play = false; }
@@ -193,14 +260,20 @@ public class Benchmark
                 }
 
                 bool mine = g.Item1 != 0 && (pid == 0 || g.Item1 == pid);
-                if (pm == null && g.Item1 != pid) { pid = g.Item1; name = g.Item2; hidden = front = 0; mine = pid != 0; }
+                if (pm == null && g.Item1 != pid) { pid = g.Item1; name = g.Item2; hidden = front = 0; mine = pid != 0; if (mine) note?.Invoke($"found {name}"); }
                 bool cursorHidden = testPid > 0 || CursorHidden();
                 hidden = mine && cursorHidden ? hidden + dt : 0;
                 if (mine) front += dt;
 
-                // Shooters hide the mouse pointer during play. Games that never do count after three minutes in front.
-                bool nowPlay = mine && (hidden >= 5 || (testPid > 0 && hidden > 0.5) || (front >= 180 && active == 0) || (_byFront && front >= 180));
-                if (nowPlay && active == 0) _byFront = hidden < 5 && testPid == 0;
+                // Shooters hide the mouse pointer during play. Games that never do count after some time in front.
+                bool nowPlay = mine && (hidden >= 5 || (testPid > 0 && hidden > 0.5) || (front >= FrontSeconds && active == 0) || (_byFront && front >= FrontSeconds));
+                if (nowPlay && active == 0 && !play) { _byFront = hidden < 5 && testPid == 0; note?.Invoke($"recording {name}, mouse pointer {_pointer}{(_byFront ? ", started by time" : "")}"); }
+                if (_byFront && hidden >= 10)      // what was recorded so far was the menu: start over with the real play
+                {
+                    _byFront = false; parts.Clear(); active = 0; from = now; play = true;
+                    note?.Invoke($"play begins now, mouse pointer {_pointer}");
+                }
+                if (pm == null) status(!mine ? pid != 0 ? $"Found {name}. Switch back to it to go on." : wait : $"Found {name}. Recording starts when you play, at the latest in {Math.Max(0, FrontSeconds - front):0} seconds.");
 
                 if (nowPlay && pm == null)
                 {
@@ -243,6 +316,7 @@ public class Benchmark
         }
     }
 
+    const int FrontSeconds = 40;
     static bool _byFront;
     static (string Exe, Process Pm, Process Screen) _running;
     static IEnumerable<string> Lines(string file) => File.Exists(file) ? File.ReadLines(file) : Array.Empty<string>();

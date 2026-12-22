@@ -74,6 +74,33 @@ public partial class MainWindow
         return Wrap(d);
     }
 
+    /// "Find automatically" or one of the running programs. The list is read again each time it is opened.
+    UIElement GamePicker(bool running)
+    {
+        const string Auto = "Find automatically";
+        var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 12) };
+        var label = BText("Game", "Text2", 12.5, false, new Thickness(0, 0, 12, 0)); label.VerticalAlignment = VerticalAlignment.Center;
+        var box = new ComboBox { Style = (Style)FindResource("DarkCombo"), MinWidth = 240, IsEnabled = !running, ToolTip = "Pick the game here if it is not found by itself. It has to be running to be in the list." };
+        var names = new List<string>();
+        bool filling = false;
+        void Fill()
+        {
+            filling = true;
+            names.Clear(); box.Items.Clear();
+            names.Add(null); box.Items.Add(Auto);
+            var list = Benchmark.Programs();
+            foreach (var (n, game) in list) { names.Add(n); box.Items.Add(game ? n + "  (game)" : n); }
+            if (Bench.Game != null && !list.Any(l => l.Name.Equals(Bench.Game, StringComparison.OrdinalIgnoreCase))) { names.Insert(1, Bench.Game); box.Items.Insert(1, Bench.Game + "  (not running)"); }
+            box.SelectedIndex = Math.Max(0, names.FindIndex(n => string.Equals(n, Bench.Game, StringComparison.OrdinalIgnoreCase)));
+            filling = false;
+        }
+        Fill();
+        box.PreviewMouseLeftButtonDown += (_, _) => { if (!box.IsDropDownOpen) Fill(); };
+        box.SelectionChanged += (_, _) => { if (filling || box.SelectedIndex < 0) return; Bench.Game = names[box.SelectedIndex]; BenchSave(); };
+        row.Children.Add(label); row.Children.Add(box);
+        return row;
+    }
+
     void BuildBench()
     {
         OverviewPanel.Children.Clear();
@@ -94,13 +121,14 @@ public partial class MainWindow
         Mode("Automatic test", true, "A built-in scene that loads the PC like CS2: 64 game ticks per second, a separate render thread, firefights and smokes. Nothing to do, the same every time.");
         Mode("In my game", false, "Measures two minutes of your own game while you play.");
         sp.Children.Add(mode);
+        if (!auto) sp.Children.Add(GamePicker(running));
         var top = new DockPanel();
         var btn = running ? BButton("Cancel", false, () => _benchCts?.Cancel()) : BButton("Run benchmark", true, () => _ = RunBenchmark());
         btn.IsEnabled = running || (_dashScanned && !_busy); btn.VerticalAlignment = VerticalAlignment.Center; btn.Margin = new Thickness(16, 0, 0, 0);
         DockPanel.SetDock(btn, Dock.Right); top.Children.Add(btn);
         _benchText = BText(_benchStatus ?? (auto
             ? "Runs full screen for about 45 seconds. Do not touch mouse and keyboard meanwhile. Settings for single games, such as CPU priority, only show up under In my game."
-            : "Press Run benchmark, then start your game and play. The tool finds the game by itself and records two minutes of play. Use the same map every time."), running ? "Text1" : "Text2", 12.5);
+            : "Press Run benchmark, then switch to your game and play. The tool records two minutes of play. Menus do not count if the game hides the mouse pointer during play. Use the same map every time."), running ? "Text1" : "Text2", 12.5);
         _benchText.LineHeight = 18; _benchText.VerticalAlignment = VerticalAlignment.Center;
         top.Children.Add(_benchText); sp.Children.Add(top);
         OverviewPanel.Children.Add(Wrap(sp));
@@ -347,11 +375,11 @@ public partial class MainWindow
         bool auto = BenchAuto;
         if (!auto && !File.Exists(PresentMonExe)) { await Ask("\uE7BA", "Benchmark", "PresentMon.exe is missing in the catalog folder. Unzip the complete ZIP file again.", null, "OK"); return; }
         _benchCts = new CancellationTokenSource();
-        BenchStatus(auto ? "The test starts in a moment." : "Waiting for a game. Start it and play as usual.");
+        BenchStatus(auto ? "The test starts in a moment." : "Looking for the game …");
         if (IsBench) BuildBench();
         try
         {
-            var run = auto ? await Benchmark.RunScene(BenchStatus, _benchCts.Token) : await Benchmark.Record(PresentMonExe, BenchStatus, _benchCts.Token);
+            var run = auto ? await Benchmark.RunScene(BenchStatus, _benchCts.Token) : await Benchmark.Record(PresentMonExe, BenchStatus, _benchCts.Token, picked: Bench.Game, note: n => _engine.Write("CHECK   benchmark: " + n));
             run.Auto = auto;
             run.Name = run.When.ToString("dddd, HH:mm");
             run.Tweaks = _all.Where(v => !v.IsCheck && !v.IsAction && !v.IsChoice && v.Current == true).GroupBy(v => v.Def.Id).ToDictionary(g => g.Key, g => g.First().Title);

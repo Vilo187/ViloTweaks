@@ -177,12 +177,25 @@ public class GameMode
             procs.Where(p => Match(spec.Lower, p.ProcessName) && !closeNames.Contains(p.ProcessName)).Select(p => p.ProcessName).Distinct().OrderBy(x => x).ToList());
     }
 
+    [System.Runtime.InteropServices.DllImport("kernel32.dll")] static extern IntPtr OpenProcess(int access, bool inherit, int pid);
+    [System.Runtime.InteropServices.DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr h);
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)] static extern bool QueryFullProcessImageNameW(IntPtr h, int flags, System.Text.StringBuilder s, ref int size);
+
+    /// Asks Windows for the path only. Unlike Process.MainModule this also works for games with anti-cheat, which block reading their memory.
+    public static string PathOf(int pid)
+    {
+        var h = OpenProcess(0x1000, false, pid);
+        if (h == IntPtr.Zero) return "";
+        try { int n = 1024; var s = new System.Text.StringBuilder(n); return QueryFullProcessImageNameW(h, 0, s, ref n) ? s.ToString() : ""; }
+        finally { CloseHandle(h); }
+    }
+
     public static bool IsGame(Process p)
     {
         try
         {
             if (p.MainWindowHandle == IntPtr.Zero || p.ProcessName.StartsWith("wallpaper", StringComparison.OrdinalIgnoreCase)) return false;
-            string f = p.MainModule?.FileName ?? "";
+            string f = PathOf(p.Id);
             return f.Contains(@"\steamapps\common\", StringComparison.OrdinalIgnoreCase)
                 || (f.Contains(@"\Epic Games\", StringComparison.OrdinalIgnoreCase) && !f.Contains(@"\Launcher\", StringComparison.OrdinalIgnoreCase));
         }

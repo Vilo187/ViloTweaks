@@ -6,18 +6,21 @@ namespace ViloTweaks;
 /// <summary>Checks the registry logic on a test key in HKCU. Usage: ViloTweaks.exe --selftest</summary>
 public static class SelfTest
 {
-    /// Records a running process for some seconds and writes the numbers to a text file.
-    public static async Task Bench(int pid, int seconds)
+    /// Records a running process for some seconds and writes the numbers to a text file. With a name instead of a pid the game detection is used too.
+    public static async Task Bench(string who, int seconds)
     {
-        string o;
+        string o, notes = ""; int.TryParse(who, out int pid);
         try
         {
-            var r = await Benchmark.Record(Path.Combine(AppContext.BaseDirectory, "catalog", "tools", "PresentMon", "PresentMon.exe"), _ => { }, default, pid, seconds);
+            var r = await Benchmark.Record(Path.Combine(AppContext.BaseDirectory, "catalog", "tools", "PresentMon", "PresentMon.exe"), _ => { }, new CancellationTokenSource(50_000).Token, pid, seconds, pid == 0 ? who : null, n => notes += n + "\n");
             o = $"frames {r.Frames}, {r.Seconds:0.0} s\n" + string.Join("\n", r.Values.Select(v => $"{v.Key} {v.Value.Value:0.00} +- {v.Value.Error:0.00}"));
         }
         catch (Exception ex) { o = "ERR " + ex; }
-        File.WriteAllText(Path.Combine(Path.GetTempPath(), "ViloTweaks-bench.txt"), o);
+        File.WriteAllText(Path.Combine(Path.GetTempPath(), "ViloTweaks-bench.txt"), notes + o);
     }
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")] static extern IntPtr CreateCursor(IntPtr inst, int x, int y, int w, int h, byte[] and, byte[] xor);
+    [System.Runtime.InteropServices.DllImport("user32.dll")] static extern IntPtr LoadCursorW(IntPtr inst, IntPtr name);
 
     public static void Run()
     {
@@ -77,6 +80,12 @@ public static class SelfTest
         finally { Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree(@"Software\ViloTweaksSelfTest", false); }
 
         GameModeTest(sb);
+        {
+            var and = Enumerable.Repeat((byte)0xFF, 128).ToArray(); var none = new byte[128]; var dot = new byte[128]; dot[40] = 0xFF;
+            IntPtr empty = CreateCursor(IntPtr.Zero, 0, 0, 32, 32, and, none), small = CreateCursor(IntPtr.Zero, 0, 0, 32, 32, and, dot);
+            sb.AppendLine($"empty mouse pointer: {Benchmark.IsBlank(empty)} small {Benchmark.IsBlank(small)} arrow {Benchmark.IsBlank(LoadCursorW(IntPtr.Zero, 32512))} text {Benchmark.IsBlank(LoadCursorW(IntPtr.Zero, 32513))} (expected True small False arrow False text False)");
+            sb.AppendLine($"programs to pick: {Benchmark.Programs().Count} found, own path readable: {GameMode.PathOf(Environment.ProcessId).EndsWith("ViloTweaks.exe", StringComparison.OrdinalIgnoreCase)} (expected True)");
+        }
         var cpus = new[] { "AMD Ryzen 7 9850X3D 8-Core Processor", "AMD Ryzen 5 7600X3D", "AMD Ryzen 7 9700X", "AMD Ryzen 9 5900X", "AMD Ryzen 9 7950X", "AMD Ryzen 9 7950X3D", "AMD Ryzen 9 9900X", "AMD Ryzen 9 9950X3D2", "AMD Ryzen 9 9955HX3D", "AMD Ryzen AI 9 HX 370", "AMD Ryzen Threadripper 9980X", "Intel(R) Core(TM) i9-14900K" };
         sb.AppendLine($"power plan by cpu: {string.Join(" ", cpus.Select(c => CpuKind.PlanFor(c)?.Replace("power-plan", "p") ?? "none"))} (expected p p p-ryzen p-ryzen p-ryzen p-dual p-dual p-dual p-dual none none p-intel)");
         {
