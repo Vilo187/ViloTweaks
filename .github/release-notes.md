@@ -1,8 +1,10 @@
 Gaming tweaker and debloater for Windows 11.
 
-**New in 1.1.0**
+**New in 1.2.0**
 
-- The benchmark shows how long the CPU and the graphics card work on each frame, and which of the two limits the FPS. Run it again to see this, older runs do not contain it.
+- Three power plans to choose from: Ryzen X3D with 6 or 8 cores, Ryzen without X3D, and Ryzen with two CCDs (12 and 16 core X3D, 9900X, 9950X). The tool tells you which one fits your CPU.
+- On CPUs with two CCDs game mode no longer closes the Game Bar, because these CPUs need it to run games on the right cores.
+- "What limits the FPS" compares the CPU and GPU times with your baseline.
 
 **How to use**
 

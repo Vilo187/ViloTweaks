@@ -577,16 +577,59 @@
       "applies": "signout"
     },
     {
+      "id": "power-choice",
+      "category": "power",
+      "type": "choice",
+      "title": "Vilo Performance power plan",
+      "description": "USB, PCIe and SSD do not go to sleep, which avoids small delays from waking up. CPU cores never park. Without X3D they also hold the full clock, which uses more power at idle. With two CCDs core parking stays on, it keeps games on the right half of the chip.",
+      "rating": "proven",
+      "impact": 3,
+      "elite": false,
+      "options": [
+        "power-plan",
+        "power-plan-ryzen",
+        "power-plan-dual"
+      ],
+      "recommended": false
+    },
+    {
       "id": "power-plan",
       "category": "power",
       "type": "script",
       "script": "scripts/power-plan.ps1",
-      "title": "Vilo Performance power plan",
-      "description": "CPU cores never park and keep their clock, USB, PCIe and SSD do not go to sleep. Avoids small delays from waking up. Uses more power at idle. Not for Ryzen X3D chips with 12 or 16 cores, they need core parking.",
+      "title": "Power plan for Ryzen X3D",
+      "description": "Cores never park. For X3D chips with 6 or 8 cores.",
       "rating": "proven",
-      "recommended": true,
+      "recommended": false,
       "impact": 3,
-      "elite": false
+      "elite": false,
+      "optionLabel": "Ryzen X3D, 6 or 8 cores"
+    },
+    {
+      "id": "power-plan-ryzen",
+      "category": "power",
+      "type": "script",
+      "script": "scripts/power-plan-ryzen.ps1",
+      "title": "Power plan for Ryzen without X3D",
+      "description": "Cores never park and always ask for the full clock.",
+      "rating": "situational",
+      "recommended": false,
+      "impact": 3,
+      "elite": false,
+      "optionLabel": "Ryzen without X3D"
+    },
+    {
+      "id": "power-plan-dual",
+      "category": "power",
+      "type": "script",
+      "script": "scripts/power-plan-dual.ps1",
+      "title": "Power plan for Ryzen with two CCDs",
+      "description": "Based on Balanced, core parking stays on. For X3D chips with 12 or 16 cores and Ryzen 9 9900X and 9950X.",
+      "rating": "situational",
+      "recommended": false,
+      "impact": 2,
+      "elite": false,
+      "optionLabel": "Ryzen with two CCDs"
     },
     {
       "id": "hibernate",

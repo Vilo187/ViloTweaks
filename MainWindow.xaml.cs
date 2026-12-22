@@ -35,6 +35,8 @@ public partial class MainWindow : Window
         try
         {
             _catalog = Catalog.Load(Path.Combine(_engine.CatalogDir, "tweaks.json"));
+            if (args.FirstOrDefault(a => a.StartsWith("--cpu=")) is string cpu) CpuKind.Name = cpu[6..];   // preview images only
+            CpuKind.Fit(_catalog);
         }
         catch (Exception ex)
         {

@@ -151,7 +151,7 @@ public partial class MainWindow
         OverviewPanel.Children.Add(Wrap(cmp));
 
         // ---------------- who needs how long
-        BenchLimit(other ?? first, auto);
+        BenchLimit(other ?? first, other == null ? null : first, ok, auto);
 
         // ---------------- tweaks
         OverviewPanel.Children.Add(OvHeader("\uE9D5", "Active tweaks", other == null ? "What was on during this run" : "What was different between the two runs"));
@@ -180,11 +180,14 @@ public partial class MainWindow
     }
 
     /// Bars for processor and graphics card against the time of a whole frame, and a sentence about what sets the pace.
-    void BenchLimit(BenchRun run, bool auto)
+    /// With a baseline, its times are shown as a thin bar below, together with the change.
+    void BenchLimit(BenchRun run, BenchRun basis, bool comparable, bool auto)
     {
-        OverviewPanel.Children.Add(OvHeader("\uE9F5", "What limits the FPS", $"Time per frame, {run.Name}"));
-        var sp = new StackPanel { Margin = new Thickness(18, 12, 16, 14) };
         int? limit = Benchmark.Limit(run);
+        bool old = basis != null && comparable && Benchmark.Limit(basis) == null;
+        if (!comparable || old) basis = null;
+        OverviewPanel.Children.Add(OvHeader("\uE9F5", "What limits the FPS", "Time per frame, " + (basis == null || limit == null ? run.Name : $"{run.Name} against {basis.Name}")));
+        var sp = new StackPanel { Margin = new Thickness(18, 12, 16, 14) };
         double ft = run.Values["ft"].Value;
         if (limit == null)
         {
@@ -200,26 +203,43 @@ public partial class MainWindow
         };
         sp.Children.Add(BText(pace, "Text1", 13, true, new Thickness(0, 0, 0, 10)));
         var rows = new[] { ("main", "Game thread (CPU)"), ("render", "Render thread (CPU)"), ("cpu", "CPU"), ("gpu", "Graphics card (GPU)"), ("ft", "Whole frame") }.Where(r => run.Values.ContainsKey(r.Item1)).ToList();
-        double max = rows.Max(r => run.Values[r.Item1].Value);
+        double max = rows.Max(r => Math.Max(run.Values[r.Item1].Value, basis != null && basis.Values.TryGetValue(r.Item1, out var o) ? o.Value : 0));
+        Grid Bar(double v, double height, Brush fill)
+        {
+            double part = Math.Clamp(v / max, 0.004, 1);
+            var track = new Grid { Height = height, VerticalAlignment = VerticalAlignment.Center };
+            track.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(part, GridUnitType.Star) }); track.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1 - part, GridUnitType.Star) });
+            var back = new Border { Background = Palette.Make("#18FFFFFF"), CornerRadius = new CornerRadius(height / 2) }; Grid.SetColumnSpan(back, 2);
+            track.Children.Add(back); track.Children.Add(new Border { CornerRadius = new CornerRadius(height / 2), Background = fill });
+            return track;
+        }
+        var g = new Grid();
+        g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(150) }); g.ColumnDefinitions.Add(new ColumnDefinition());
+        g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto }); g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         foreach (var (key, name) in rows)
         {
-            double v = run.Values[key].Value, part = Math.Clamp(v / max, 0.004, 1);
-            var g = new Grid { Margin = new Thickness(0, 3, 0, 3) };
-            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(150) }); g.ColumnDefinitions.Add(new ColumnDefinition()); g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(74) });
-            var label = BText(name, "Text2", 12.5); label.VerticalAlignment = VerticalAlignment.Center;
+            int row = g.RowDefinitions.Count; g.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            void Add(int c, FrameworkElement e) { e.VerticalAlignment = VerticalAlignment.Center; Grid.SetRow(e, row); Grid.SetColumn(e, c); g.Children.Add(e); }
+            var now = run.Values[key]; BenchValue was = null; basis?.Values.TryGetValue(key, out was);
+            var label = BText(name, "Text2", 12.5, false, new Thickness(0, was == null ? 3 : 6, 0, was == null ? 3 : 6));
             label.ToolTip = new TextBlock { Text = Benchmark.Rows.First(r => r.Key == key).Tip, TextWrapping = TextWrapping.Wrap, MaxWidth = 320 };
-            var track = new Grid { Height = 8, VerticalAlignment = VerticalAlignment.Center };
-            track.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(part, GridUnitType.Star) }); track.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1 - part, GridUnitType.Star) });
-            var back = new Border { Background = Palette.Make("#18FFFFFF"), CornerRadius = new CornerRadius(4) }; Grid.SetColumnSpan(back, 2); track.Children.Add(back);
-            track.Children.Add(new Border { CornerRadius = new CornerRadius(4), Background = key == "ft" ? Palette.Gray : key == "gpu" ? Palette.Make("#FF3D9A") : Palette.Make("#C026FF") });
-            Grid.SetColumn(track, 1);
-            var val = BText($"{v:0.00} ms", "Text1", 13, true); val.HorizontalAlignment = HorizontalAlignment.Right; val.VerticalAlignment = VerticalAlignment.Center; Grid.SetColumn(val, 2);
-            g.Children.Add(label); g.Children.Add(track); g.Children.Add(val); sp.Children.Add(g);
+            Add(0, label);
+            var bars = new StackPanel();
+            bars.Children.Add(Bar(now.Value, 8, key == "ft" ? Palette.Gray : key == "gpu" ? Palette.Make("#FF3D9A") : Palette.Make("#C026FF")));
+            if (was != null) { var o = Bar(was.Value, 4, Palette.Make("#70FFFFFF")); o.Margin = new Thickness(0, 3, 0, 0); o.ToolTip = $"{basis.Name}: {was.Value:0.00} ms"; bars.Children.Add(o); }
+            Add(1, bars);
+            var val = BText(was == null ? $"{now.Value:0.00} ms" : $"{was.Value:0.00} → {now.Value:0.00} ms", "Text1", 13, true, new Thickness(16, 0, 0, 0)); val.HorizontalAlignment = HorizontalAlignment.Right; Add(2, val);
+            if (was == null) continue;
+            bool? better = Benchmark.Better(key, was, now, auto); double pct = was.Value > 0 ? (now.Value / was.Value - 1) * 100 : 0;
+            var ch = BText(better == null ? $"{pct:+0.0;-0.0;0.0} %, no clear change" : $"{pct:+0.0;-0.0} %, {(better == true ? "faster" : "slower")}", "Text3", 12.5, better != null, new Thickness(16, 0, 0, 0));
+            if (better != null) ch.Foreground = better == true ? Palette.Green : Palette.Orange;
+            Add(3, ch);
         }
-        sp.Children.Add(BText("They work at the same time on different frames, so the times do not add up. The longest one decides." + (auto ? "" : " An FPS limit or V-Sync makes the frame longer without being a real limit of the PC."), "Text3", 12, false, new Thickness(0, 8, 0, 0)));
+        sp.Children.Add(g);
+        sp.Children.Add(BText((basis != null ? $"The thin gray bars are {basis.Name}. " : "") + "CPU and graphics card work at the same time on different frames, so the times do not add up. The longest one decides." + (auto ? "" : " An FPS limit or V-Sync makes the frame longer without being a real limit of the PC."), "Text3", 12, false, new Thickness(0, 8, 0, 0)));
+        if (old) sp.Children.Add(BText("The baseline has no such times yet. Mark a new run with the star to compare them.", "Text2", 12, false, new Thickness(0, 6, 0, 0)));
         OverviewPanel.Children.Add(Wrap(sp));
     }
-
     Border BenchRow(string sub, string name, string fps, string low, string lat, string active, UIElement tools, Brush lowBrush, string brush, Brush back)
     {
         var g = new Grid();
@@ -259,7 +279,7 @@ public partial class MainWindow
         Cell(0, 1, a.Name, "Text3");
         if (b != null) { Cell(0, 2, b.Name, "Text3"); Cell(0, 3, comparable ? "Change" : "", "Text3"); }
         int n = 1;
-        foreach (var r in Benchmark.Rows)
+        foreach (var r in Benchmark.Rows.Where(x => !Benchmark.TimeKeys.Contains(x.Key)))
         {
             a.Values.TryGetValue(r.Key, out var va);
             BenchValue vb = null; b?.Values.TryGetValue(r.Key, out vb);

@@ -77,11 +77,12 @@ public class GameMode
 
     public static Spec For(string mode)
     {
-        if (mode == "on") return new Spec { Services = OnServices, CloseHidden = Idlers, Lower = Background, RaiseGames = true };
+        var idle = CpuKind.NeedsGameBar ? Idlers.Where(x => !x.StartsWith("GameBar")).ToArray() : Idlers;
+        if (mode == "on") return new Spec { Services = OnServices, CloseHidden = idle, Lower = Background, RaiseGames = true };
         var all = OnServices.Concat(MoreServices).Concat(OptionalServices()).ToArray();
         return mode == "services"
-            ? new Spec { Services = all, CloseHidden = Idlers, Close = RadeonOverlay, Lower = Background, RaiseGames = true }
-            : new Spec { Services = all, CloseHidden = Idlers, Close = ExtremeClose.Concat(RadeonOverlay).ToArray(), Lower = Background, Shell = true, RaiseGames = true };
+            ? new Spec { Services = all, CloseHidden = idle, Close = RadeonOverlay, Lower = Background, RaiseGames = true }
+            : new Spec { Services = all, CloseHidden = idle, Close = ExtremeClose.Concat(RadeonOverlay).ToArray(), Lower = Background, Shell = true, RaiseGames = true };
     }
 
     /// Wi-Fi, Remote Desktop and VPN only when nobody is using them right now.

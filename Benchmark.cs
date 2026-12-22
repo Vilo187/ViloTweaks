@@ -388,6 +388,9 @@ public class Benchmark
     /// FPS and input latency repeat within about 1%, the 1% low within 5%. The slowest frames and events vary much more.
     static readonly Dictionary<string, double> AutoFloor = new() { ["fps"] = 0.01, ["low1"] = 0.05, ["low01"] = 0.03, ["ft"] = 0.01, ["main"] = 0.01, ["render"] = 0.10, ["gpu"] = 0.05, ["ft99"] = 0.30, ["jitter"] = 0.03, ["delay"] = 0.035, ["delay99"] = 0.12 };
 
+    /// Shown as bars under "What limits the FPS" and not again in the table.
+    public static readonly string[] TimeKeys = { "main", "render", "cpu", "gpu" };
+
     /// What sets the pace. CPU and graphics card work at the same time on different frames, so the slower one decides.
     /// 0 = processor, 1 = processor, but the graphics card is close, 2 = graphics card; null = not measured.
     public static int? Limit(BenchRun r)

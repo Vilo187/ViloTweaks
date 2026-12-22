@@ -50,6 +50,16 @@ Flip the switches, then press **Apply**. **Select recommended** goes further tha
 
 ![Grouped by restart](docs/restart.png)
 
+### Power plans
+
+| Option | For | CPU settings |
+|---|---|---|
+| Ryzen X3D, 6 or 8 cores | 7800X3D, 9800X3D and similar | Cores never park |
+| Ryzen without X3D | 7600, 9700X, 5900X and similar | Cores never park and hold the full clock |
+| Ryzen with two CCDs | 7950X3D, 9950X3D, 9900X, 9950X and similar | As in the Balanced plan, core parking stays on |
+
+All three turn off power saving for USB, PCIe and SSD. The two CCD plan has not been tested on such a CPU yet, feedback is welcome. There is no plan for Intel.
+
 ### Benchmark
 
 ![Benchmark with sample data](docs/benchmark.png)
@@ -59,7 +69,7 @@ Flip the switches, then press **Apply**. **Select recommended** goes further tha
 - **Automatic test**: a built-in scene that loads the PC in a similar way to CS2, for about 45 seconds. You do not have to play or start a game.
 - **In my game**: measures two minutes of your own game with PresentMon by Intel. Nothing is injected into the game.
 - **History**: every run is kept with the tweaks that were active. Mark one run as baseline with the star and click any other run to compare FPS, 1% lows, frame times and latency. Small differences within the normal variation are shown as "no clear change".
-- **What limits the FPS**: how long the CPU and the graphics card work on each frame, and which of the two sets the pace.
+- **What limits the FPS**: how long the CPU and the graphics card work on each frame, and which of the two sets the pace, compared with your baseline.
 
 ![What limits the FPS, with sample data](docs/benchmark-limit.png)
 
@@ -118,7 +128,7 @@ notepad $env:TEMP\ViloTweaks-selftest.txt
 |---|---|
 | `catalog/tweaks.json` | All tabs and tweaks: texts, ratings, registry values and services |
 | `catalog/scripts` | PowerShell blocks for tweaks that need more than a registry value |
-| `catalog/power` | Settings of the power plan |
+| `catalog/power` | Settings of the power plans |
 | `catalog/tools` | PresentMon |
 | `timer` | ViloTimer, holds the timer resolution |
 | `*.cs`, `*.xaml` | The app (WPF) |

@@ -11,7 +11,7 @@
     <ApplicationIcon>assets\logo.ico</ApplicationIcon>
     <AssemblyName>ViloTweaks</AssemblyName>
     <RootNamespace>ViloTweaks</RootNamespace>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
     <Product>VILO Tweaks</Product>
     <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
