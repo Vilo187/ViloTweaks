@@ -124,7 +124,7 @@ public static unsafe class BenchScene
     static bool _tick, _fight;    // valid while the workers run
 
     /// What the main thread hands to the render thread.
-    class Packet { public Matrix4x4 Vp; public readonly Vector3[] Players = new Vector3[BenchScene.Players]; public bool Fight, Smoke; public float Time; public Vector3 Eye, Look; public long Seen; public double At; }
+    class Packet { public Matrix4x4 Vp; public readonly Vector3[] Players = new Vector3[BenchScene.Players]; public bool Fight, Smoke; public float Time; public Vector3 Eye, Look; public long Seen; public double At, Main; }
     static long _sent;            // time of the input event on its way, 0 = none
     static long _seen;            // the same event after the frame loop has read it
 
@@ -227,6 +227,20 @@ public static unsafe class BenchScene
         }) { IsBackground = true }.Start();
 
         var ft = new List<double>(400_000); var lat = new List<double>(400_000);
+        var mainMs = new List<double>(400_000); var renderMs = new List<double>(400_000); var gpuMs = new List<double>(400_000);
+
+        // Time stamps of the graphics card around every fourth frame. The answers are fetched later, nothing waits for them.
+        const int Slots = 16;
+        var query = new IntPtr[Slots * 3]; var queryFrame = new int[Slots]; int qHead = 0, qTail = 0, frameNo = 0; bool queries = true;
+        int* qd = stackalloc int[2];
+        for (int i = 0; i < query.Length && queries; i++)
+        {
+            qd[0] = i % 3 == 0 ? 3 : 2; qd[1] = 0; IntPtr q1;     // clock rate, begin, end
+            queries = ((delegate* unmanaged<IntPtr, int*, IntPtr*, int>)Fn(dev, 24))(dev, qd, &q1) >= 0; query[i] = q1;
+        }
+        var qBegin = (delegate* unmanaged<IntPtr, IntPtr, void>)Fn(ctx, 27);
+        var qEnd = (delegate* unmanaged<IntPtr, IntPtr, void>)Fn(ctx, 28);
+        var qData = (delegate* unmanaged<IntPtr, IntPtr, void*, uint, uint, int>)Fn(ctx, 29);
         double ms = 1000.0 / Stopwatch.Frequency;
         long start = Stopwatch.GetTimestamp(); int lost = 0, slot = 0;
         double total = (warmUp + seconds) * 1000.0, nextTick = 0;
@@ -239,13 +253,23 @@ public static unsafe class BenchScene
         void RenderLoop()
         {
             IntPtr target = rtvR; long last = Stopwatch.GetTimestamp();
-            void** slotPtr = stackalloc void*[2];
+            void** slotPtr = stackalloc void*[2]; ulong* rate = stackalloc ulong[2];
             while (true)
             {
                 ready.WaitOne();
                 if (_stop) return;
                 var p = current;
                 free.Release();   // the main thread may prepare the next frame now
+                long began = Stopwatch.GetTimestamp();
+                while (qTail != qHead)
+                {
+                    int k = qTail % Slots * 3; ulong a, b;
+                    if (qData(ctx, query[k], rate, 16, 1) != 0 || qData(ctx, query[k + 1], &a, 8, 1) != 0 || qData(ctx, query[k + 2], &b, 8, 1) != 0) break;
+                    int fr = queryFrame[qTail % Slots]; qTail++;
+                    if (fr >= 0 && fr < gpuMs.Count && (int)rate[1] == 0 && rate[0] > 0 && b > a) gpuMs[fr] = (b - a) * 1000.0 / rate[0];
+                }
+                bool timed = queries && frameNo++ % 4 == 0 && qHead - qTail < Slots; int qs = qHead % Slots * 3;
+                if (timed) { queryFrame[qHead % Slots] = p.At >= warmUp * 1000.0 ? ft.Count : -1; qBegin(ctx, query[qs]); qEnd(ctx, query[qs + 1]); }
                 setTargets(ctx, 1, &target, dsvR); clear(ctx, rtvR, bg); clearDepth(ctx, dsvR, 1, 1, 0);
                 setBlend(ctx, 0, null, 0xFFFFFFFF);
                 var box = new Drawer { Ctx = ctx, Cb = cbR, Mapped = slotPtr, Map = map, Unmap = unmap, Draw = draw, Vp = p.Vp };
@@ -264,11 +288,12 @@ public static unsafe class BenchScene
                     setBlend(ctx, blendR, null, 0xFFFFFFFF);
                     for (int i = 14; i > 0; i--) box.Box(p.Eye + p.Look * (6 + i * 0.8f) + side * MathF.Sin(p.Time + i) * 1.5f, new Vector3(3.2f, 2.4f, 3.2f), new Vector4(0.55f, 0.5f, 0.62f, 0.16f));
                 }
-                long seen = p.Seen; double at = p.At;
+                if (timed) { qEnd(ctx, query[qs + 2]); qEnd(ctx, query[qs]); qHead++; }
+                long seen = p.Seen; double at = p.At, main = p.Main;
                 int pr = present(sc, 0, tearing ? 512u : 0u);
                 if (pr < 0) { failed = new InvalidOperationException($"The graphics card stopped the test ({pr:X8})."); _stop = true; free.Release(); return; }
                 long now = Stopwatch.GetTimestamp();
-                if (at >= warmUp * 1000.0) { ft.Add((now - last) * ms); lat.Add(seen != 0 ? (now - seen) * ms : double.NaN); }
+                if (at >= warmUp * 1000.0) { ft.Add((now - last) * ms); lat.Add(seen != 0 ? (now - seen) * ms : double.NaN); mainMs.Add(main); renderMs.Add((now - began) * ms); gpuMs.Add(double.NaN); }
                 last = now;
             }
         }
@@ -279,6 +304,7 @@ public static unsafe class BenchScene
         while (!_stop)
         {
             while (PeekMessageW(out var msg, 0, 0, 0, 1)) DispatchMessageW(ref msg);
+            long t0 = Stopwatch.GetTimestamp();
             double at = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
             if (at >= total) break;
             _time = at / 1000;
@@ -293,13 +319,16 @@ public static unsafe class BenchScene
             float t = (float)_time * 0.35f;
             var eye = Eye(t);
             var dir = new Vector3(-MathF.Sin(t + MathF.Sin(t * 3) * 0.6f), -0.05f, MathF.Cos(t + MathF.Sin(t * 3) * 0.6f));
+            long t1 = Stopwatch.GetTimestamp();
             if (!free.WaitOne(3000)) { failed ??= new InvalidOperationException("The graphics card did not respond."); break; }
             if (_stop) break;
+            long t2 = Stopwatch.GetTimestamp();
             var pk = packets[slot ^= 1];
             pk.Vp = Matrix4x4.CreateLookAt(eye, eye + dir, Vector3.UnitY) * Matrix4x4.CreatePerspectiveFieldOfView(1.2f, w / (float)h, 0.1f, 200);
             Array.Copy(_players, pk.Players, Players);
             pk.Fight = _fight && phase < 3; pk.Smoke = phase >= 3; pk.Time = (float)_time; pk.Eye = eye; pk.Look = dir; pk.At = at; pk.Seen = _seen;
             if (_seen != 0) { _seen = 0; Interlocked.Exchange(ref _sent, 0); }
+            pk.Main = (t1 - t0 + Stopwatch.GetTimestamp() - t2) * ms;
             current = pk; ready.Release();
             if (!small && at > 1500 && GetForegroundWindow() != wnd && ++lost > 60) { _cancelled = true; break; }
         }
@@ -310,7 +339,7 @@ public static unsafe class BenchScene
         DestroyWindow(wnd);
         GC.KeepAlive(proc);
         if (_cancelled) throw new OperationCanceledException();
-        var run = Benchmark.FromScene(ft, lat);
+        var run = Benchmark.FromScene(ft, lat, mainMs, renderMs, gpuMs);
         run.Game = "Automatic test"; run.Scene = Version; run.When = DateTime.Now;
         return run;
     }

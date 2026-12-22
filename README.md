@@ -59,6 +59,9 @@ Flip the switches, then press **Apply**. **Select recommended** goes further tha
 - **Automatic test**: a built-in scene that loads the PC in a similar way to CS2, for about 45 seconds. You do not have to play or start a game.
 - **In my game**: measures two minutes of your own game with PresentMon by Intel. Nothing is injected into the game.
 - **History**: every run is kept with the tweaks that were active. Mark one run as baseline with the star and click any other run to compare FPS, 1% lows, frame times and latency. Small differences within the normal variation are shown as "no clear change".
+- **What limits the FPS**: how long the CPU and the graphics card work on each frame, and which of the two sets the pace.
+
+![What limits the FPS, with sample data](docs/benchmark-limit.png)
 
 How reliable the automatic test is: in eight full screen runs on one PC without a relevant change, FPS stayed within 0.5%, the 1% low within 5%, input latency within 3% and the slowest frames within 27%. Trust a difference only if a second run confirms it. The latency is measured from an input event in Windows until the frame is handed to the graphics card. Mouse, USB, graphics card and monitor are not part of it, so it is lower than the full click-to-photon latency.
 

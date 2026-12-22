@@ -278,7 +278,7 @@ public class Benchmark
 
     // ---------------------------------------------------------------- calculate
 
-    struct Frame { public double T, Ft, Screen, Input, Delay; }
+    struct Frame { public double T, Ft, Screen, Input, Delay, Main, Render, Cpu, Gpu; }
 
     public static BenchRun Analyse(IEnumerable<string> frames, IEnumerable<string> screen, List<(double From, double To)> parts)
     {
@@ -293,10 +293,10 @@ public class Benchmark
     }
 
     /// Result of the automatic test: times per frame, and the input delay for frames that used an input event.
-    public static BenchRun FromScene(List<double> ft, List<double> lat)
+    public static BenchRun FromScene(List<double> ft, List<double> lat, List<double> main, List<double> render, List<double> gpu)
     {
         if (ft.Count < 200) throw new InvalidOperationException("Too few frames were recorded.");
-        var f = ft.Select((x, i) => new Frame { T = i, Ft = x, Screen = double.NaN, Input = double.NaN, Delay = lat[i] }).ToList();
+        var f = ft.Select((x, i) => new Frame { T = i, Ft = x, Screen = double.NaN, Input = double.NaN, Delay = lat[i], Main = main[i], Render = render[i], Cpu = double.NaN, Gpu = gpu[i] }).ToList();
         var run = new BenchRun { Frames = f.Count, Seconds = ft.Sum() / 1000 };
         Fill(run, f, f, 9);   // one part per cycle of the scene
         return run;
@@ -331,7 +331,7 @@ public class Benchmark
             if (!parts.Any(p => t - ft >= p.From && t <= p.To)) continue;
             string key = c[col["SwapChainAddress"]];
             if (!chains.TryGetValue(key, out var l)) chains[key] = l = new();
-            l.Add(new Frame { T = t, Ft = ft, Screen = N("MsCPUBusy") + N("MsUntilDisplayed"), Input = N("MsAllInputToPhotonLatency"), Delay = double.NaN });
+            l.Add(new Frame { T = t, Ft = ft, Screen = N("MsCPUBusy") + N("MsUntilDisplayed"), Input = N("MsAllInputToPhotonLatency"), Delay = double.NaN, Main = double.NaN, Render = double.NaN, Cpu = N("MsCPUBusy"), Gpu = N("MsGPUBusy") });
         }
         var best = chains.Values.OrderByDescending(l => l.Count).FirstOrDefault() ?? new();
         best.Sort((a, b) => a.T.CompareTo(b.T));
@@ -355,6 +355,12 @@ public class Benchmark
         }
         Median("screen", s.Select(x => x.Screen), 20);
         Median("input", s.Select(x => x.Input), 20);
+        void Mean(string k, IEnumerable<double> v)
+        {
+            var o = v.Where(x => !double.IsNaN(x) && x >= 0 && x < 1000).ToList();
+            if (o.Count >= 20) d[k] = o.Average();
+        }
+        Mean("main", s.Select(x => x.Main)); Mean("render", s.Select(x => x.Render)); Mean("cpu", f.Select(x => x.Cpu)); Mean("gpu", s.Select(x => x.Gpu));
         var delay = s.Select(x => x.Delay).Where(x => !double.IsNaN(x)).OrderBy(x => x).ToList();
         if (delay.Count >= 20) { d["delay"] = delay[delay.Count / 2]; d["delay99"] = delay[(int)(delay.Count * 0.99)]; }
         return d;
@@ -366,6 +372,10 @@ public class Benchmark
         ("low1", "1% low FPS", "", true, 0.04, 0, "Average of the slowest 1% of all frames. Low values are felt as stutter."),
         ("low01", "0.1% low FPS", "", true, 0.10, 0, "Average of the slowest 0.1%. Varies a lot from run to run."),
         ("ft", "Average frametime", "ms", false, 0.03, 0.02, "Time per frame."),
+        ("main", "Game thread per frame", "ms", false, 0.03, 0.03, "Processor time for input and simulation, including the worker threads."),
+        ("render", "Render thread per frame", "ms", false, 0.10, 0.03, "Processor time for sending the draw calls and handing over the finished frame. If the graphics card is the limit, waiting for it counts here too."),
+        ("cpu", "CPU per frame", "ms", false, 0.03, 0.03, "Time the game needs on the processor until a frame is handed over. An FPS limit inside the game counts here too."),
+        ("gpu", "GPU per frame", "ms", false, 0.05, 0.03, "Time the graphics card works on a frame. With little to do the card lowers its clock, so it can look slower than it is."),
         ("ft99", "Slow frames (99th percentile)", "ms", false, 0.04, 0.05, "99% of all frames are faster than this."),
         ("jitter", "Frame to frame jitter", "ms", false, 0.12, 0.05, "How much the time changes from one frame to the next. Lower feels smoother. Differences below 0.05 ms are never counted, nobody can feel them."),
         ("delay", "Input latency", "ms", false, 0.04, 0.1, "From an input event in Windows until the frame using it is handed to the graphics card. Mouse, USB, graphics card and monitor are not included, so USB tweaks do not show up here."),
@@ -376,7 +386,16 @@ public class Benchmark
 
     /// Smallest change that counts in the automatic test, from the spread of repeated full screen runs with the same settings.
     /// FPS and input latency repeat within about 1%, the 1% low within 5%. The slowest frames and events vary much more.
-    static readonly Dictionary<string, double> AutoFloor = new() { ["fps"] = 0.01, ["low1"] = 0.05, ["low01"] = 0.03, ["ft"] = 0.01, ["ft99"] = 0.30, ["jitter"] = 0.03, ["delay"] = 0.035, ["delay99"] = 0.12 };
+    static readonly Dictionary<string, double> AutoFloor = new() { ["fps"] = 0.01, ["low1"] = 0.05, ["low01"] = 0.03, ["ft"] = 0.01, ["main"] = 0.01, ["render"] = 0.10, ["gpu"] = 0.05, ["ft99"] = 0.30, ["jitter"] = 0.03, ["delay"] = 0.035, ["delay99"] = 0.12 };
+
+    /// What sets the pace. CPU and graphics card work at the same time on different frames, so the slower one decides.
+    /// 0 = processor, 1 = processor, but the graphics card is close, 2 = graphics card; null = not measured.
+    public static int? Limit(BenchRun r)
+    {
+        if (!r.Values.TryGetValue("gpu", out var g) || !r.Values.TryGetValue("ft", out var ft) || ft.Value <= 0) return null;
+        double share = g.Value / ft.Value;
+        return share >= 0.9 ? 2 : share >= 0.7 ? 1 : 0;
+    }
 
     /// null: the difference is not larger than the normal variation.
     public static bool? Better(string key, BenchValue a, BenchValue b, bool auto = false)

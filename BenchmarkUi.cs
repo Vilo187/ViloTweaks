@@ -150,6 +150,9 @@ public partial class MainWindow
             cmp.Children.Add(BText("Latency could not be measured in every recording. Fullscreen works best.", "Text3", 12, false, new Thickness(0, 6, 0, 0)));
         OverviewPanel.Children.Add(Wrap(cmp));
 
+        // ---------------- who needs how long
+        BenchLimit(other ?? first, auto);
+
         // ---------------- tweaks
         OverviewPanel.Children.Add(OvHeader("\uE9D5", "Active tweaks", other == null ? "What was on during this run" : "What was different between the two runs"));
         var tw = new StackPanel { Margin = new Thickness(18, 12, 16, 14) };
@@ -174,6 +177,47 @@ public partial class MainWindow
         if (show.Children.Count > 0) tw.Children.Add(show);
         else if (other == null) tw.Children.Add(BText("Not saved, this run is from an older version.", "Text2", 12.5));
         OverviewPanel.Children.Add(Wrap(tw));
+    }
+
+    /// Bars for processor and graphics card against the time of a whole frame, and a sentence about what sets the pace.
+    void BenchLimit(BenchRun run, bool auto)
+    {
+        OverviewPanel.Children.Add(OvHeader("\uE9F5", "What limits the FPS", $"Time per frame, {run.Name}"));
+        var sp = new StackPanel { Margin = new Thickness(18, 12, 16, 14) };
+        int? limit = Benchmark.Limit(run);
+        double ft = run.Values["ft"].Value;
+        if (limit == null)
+        {
+            sp.Children.Add(BText(run.Values.ContainsKey("cpu") ? "Windows did not report the time of the graphics card for this recording. Fullscreen works best." : "Not measured in this run. Run the benchmark again to see it.", "Text2", 12.5));
+            OverviewPanel.Children.Add(Wrap(sp)); return;
+        }
+        double gpu = run.Values["gpu"].Value;
+        string pace = limit switch
+        {
+            2 => $"The graphics card sets the pace. It works {gpu:0.00} of {ft:0.00} ms per frame. Lower resolution or graphics settings bring more FPS, CPU tweaks hardly do.",
+            1 => $"The CPU sets the pace, but the graphics card is close behind with {gpu:0.00} of {ft:0.00} ms per frame.",
+            _ => $"The CPU sets the pace. The graphics card only works {gpu:0.00} of {ft:0.00} ms per frame and waits the rest of the time. This is where CPU and Windows tweaks help."
+        };
+        sp.Children.Add(BText(pace, "Text1", 13, true, new Thickness(0, 0, 0, 10)));
+        var rows = new[] { ("main", "Game thread (CPU)"), ("render", "Render thread (CPU)"), ("cpu", "CPU"), ("gpu", "Graphics card (GPU)"), ("ft", "Whole frame") }.Where(r => run.Values.ContainsKey(r.Item1)).ToList();
+        double max = rows.Max(r => run.Values[r.Item1].Value);
+        foreach (var (key, name) in rows)
+        {
+            double v = run.Values[key].Value, part = Math.Clamp(v / max, 0.004, 1);
+            var g = new Grid { Margin = new Thickness(0, 3, 0, 3) };
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(150) }); g.ColumnDefinitions.Add(new ColumnDefinition()); g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(74) });
+            var label = BText(name, "Text2", 12.5); label.VerticalAlignment = VerticalAlignment.Center;
+            label.ToolTip = new TextBlock { Text = Benchmark.Rows.First(r => r.Key == key).Tip, TextWrapping = TextWrapping.Wrap, MaxWidth = 320 };
+            var track = new Grid { Height = 8, VerticalAlignment = VerticalAlignment.Center };
+            track.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(part, GridUnitType.Star) }); track.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1 - part, GridUnitType.Star) });
+            var back = new Border { Background = Palette.Make("#18FFFFFF"), CornerRadius = new CornerRadius(4) }; Grid.SetColumnSpan(back, 2); track.Children.Add(back);
+            track.Children.Add(new Border { CornerRadius = new CornerRadius(4), Background = key == "ft" ? Palette.Gray : key == "gpu" ? Palette.Make("#FF3D9A") : Palette.Make("#C026FF") });
+            Grid.SetColumn(track, 1);
+            var val = BText($"{v:0.00} ms", "Text1", 13, true); val.HorizontalAlignment = HorizontalAlignment.Right; val.VerticalAlignment = VerticalAlignment.Center; Grid.SetColumn(val, 2);
+            g.Children.Add(label); g.Children.Add(track); g.Children.Add(val); sp.Children.Add(g);
+        }
+        sp.Children.Add(BText("They work at the same time on different frames, so the times do not add up. The longest one decides." + (auto ? "" : " An FPS limit or V-Sync makes the frame longer without being a real limit of the PC."), "Text3", 12, false, new Thickness(0, 8, 0, 0)));
+        OverviewPanel.Children.Add(Wrap(sp));
     }
 
     Border BenchRow(string sub, string name, string fps, string low, string lat, string active, UIElement tools, Brush lowBrush, string brush, Brush back)
