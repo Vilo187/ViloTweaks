@@ -63,7 +63,15 @@ Flip the switches, then press **Apply**. **Select recommended** goes further tha
 | Ryzen X3D, two CCDs | 7950X3D, 9950X3D and similar, also 9900X and 9950X | As in the Balanced plan, core parking stays on |
 | Intel | Desktop CPUs with and without E-cores | Cores never park and hold the full clock, Windows still picks P-cores and E-cores |
 
-All four turn off power saving for USB, PCIe and SSD. Only the Ryzen X3D plan has run on a matching CPU so far. The others are marked "Not tested yet", feedback is welcome. **Select recommended** does not pick the plans for two CCDs and Intel, choose them yourself. With two CCDs, start a game and open Resource Monitor to check that half of the cores are parked. If they are not, go back to the Balanced plan of Windows.
+All four turn off power saving for USB, PCIe and SSD. Only the Ryzen X3D plan has run on a matching CPU so far. The others are marked "Not tested yet". **Select recommended** does not pick the plans for two CCDs and Intel, choose them yourself. With two CCDs, start a game and open Resource Monitor to check that half of the cores are parked. If they are not, go back to the Balanced plan of Windows.
+
+#### Help test the plans
+
+Do you have an Intel CPU, a Ryzen without X3D or a Ryzen with two CCDs? Then your numbers help to find out what these plans really do:
+
+1. Run the **automatic test** three times with the plan you use now.
+2. Pick the plan for your CPU, press **Apply** and run the test three times again.
+3. [Open an issue](../../issues/new) with your CPU, the plan you used before and FPS, 1% low and input latency of all six runs. "It got slower" is just as useful.
 
 ### Benchmark
 
