@@ -5,9 +5,10 @@ public static class CpuKind
 {
     public static string Name = Microsoft.Win32.Registry.GetValue(@"HKEY_LOCAL_MACHINE\HARDWARE\DESCRIPTION\System\CentralProcessor\0", "ProcessorNameString", null) as string ?? "";
 
-    /// Id of the matching option, null for Intel, Threadripper and laptop chips of the AI series.
+    /// Id of the matching option, null for Threadripper, laptop chips of the AI series and other makers.
     public static string PlanFor(string cpu)
     {
+        if (cpu.Contains("Intel", StringComparison.OrdinalIgnoreCase)) return "power-plan-intel";
         if (!cpu.Contains("Ryzen", StringComparison.OrdinalIgnoreCase) || cpu.Contains("Threadripper", StringComparison.OrdinalIgnoreCase) || cpu.Contains("Ryzen AI", StringComparison.OrdinalIgnoreCase)) return null;
         bool nine = cpu.Contains("Ryzen 9", StringComparison.OrdinalIgnoreCase), x3d = cpu.Contains("X3D", StringComparison.OrdinalIgnoreCase);
         if (nine && (x3d || System.Text.RegularExpressions.Regex.IsMatch(cpu, @"Ryzen 9 (PRO )?99\d\d", System.Text.RegularExpressions.RegexOptions.IgnoreCase))) return "power-plan-dual";

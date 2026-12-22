@@ -581,14 +581,15 @@
       "category": "power",
       "type": "choice",
       "title": "Vilo Performance power plan",
-      "description": "USB, PCIe and SSD do not go to sleep, which avoids small delays from waking up. CPU cores never park. Without X3D they also hold the full clock, which uses more power at idle. With two CCDs core parking stays on, it keeps games on the right half of the chip.",
+      "description": "USB, PCIe and SSD do not go to sleep, which avoids small delays from waking up. CPU cores never park. Ryzen without X3D and Intel also hold the full clock, which costs power and heat at idle. With two CCDs core parking stays on, it keeps games on the right half of the chip.",
       "rating": "proven",
       "impact": 3,
       "elite": false,
       "options": [
-        "power-plan",
         "power-plan-ryzen",
-        "power-plan-dual"
+        "power-plan",
+        "power-plan-dual",
+        "power-plan-intel"
       ],
       "recommended": false
     },
@@ -603,7 +604,7 @@
       "recommended": false,
       "impact": 3,
       "elite": false,
-      "optionLabel": "Ryzen X3D, 6 or 8 cores"
+      "optionLabel": "Ryzen X3D"
     },
     {
       "id": "power-plan-ryzen",
@@ -629,7 +630,20 @@
       "recommended": false,
       "impact": 2,
       "elite": false,
-      "optionLabel": "Ryzen with two CCDs"
+      "optionLabel": "Ryzen X3D, two CCDs"
+    },
+    {
+      "id": "power-plan-intel",
+      "category": "power",
+      "type": "script",
+      "script": "scripts/power-plan-intel.ps1",
+      "title": "Power plan for Intel",
+      "description": "Cores never park and hold the full clock. Windows still decides what runs on P-cores and E-cores.",
+      "rating": "situational",
+      "recommended": false,
+      "impact": 3,
+      "elite": false,
+      "optionLabel": "Intel"
     },
     {
       "id": "hibernate",

@@ -54,11 +54,12 @@ Flip the switches, then press **Apply**. **Select recommended** goes further tha
 
 | Option | For | CPU settings |
 |---|---|---|
-| Ryzen X3D, 6 or 8 cores | 7800X3D, 9800X3D and similar | Cores never park |
+| Ryzen X3D | 7800X3D, 9800X3D and similar, 6 or 8 cores | Cores never park |
 | Ryzen without X3D | 7600, 9700X, 5900X and similar | Cores never park and hold the full clock |
-| Ryzen with two CCDs | 7950X3D, 9950X3D, 9900X, 9950X and similar | As in the Balanced plan, core parking stays on |
+| Ryzen X3D, two CCDs | 7950X3D, 9950X3D and similar, also 9900X and 9950X | As in the Balanced plan, core parking stays on |
+| Intel | Desktop CPUs with and without E-cores | Cores never park and hold the full clock, Windows still picks P-cores and E-cores |
 
-All three turn off power saving for USB, PCIe and SSD. The two CCD plan has not been tested on such a CPU yet, feedback is welcome. There is no plan for Intel.
+All four turn off power saving for USB, PCIe and SSD. Only the Ryzen X3D plan has been measured on a matching CPU so far, feedback on the others is welcome. With two CCDs, start a game and open Resource Monitor to check that half of the cores are parked. If they are not, go back to the Balanced plan of Windows.
 
 ### Benchmark
 

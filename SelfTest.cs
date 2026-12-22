@@ -78,7 +78,7 @@ public static class SelfTest
 
         GameModeTest(sb);
         var cpus = new[] { "AMD Ryzen 7 9850X3D 8-Core Processor", "AMD Ryzen 5 7600X3D", "AMD Ryzen 7 9700X", "AMD Ryzen 9 5900X", "AMD Ryzen 9 7950X", "AMD Ryzen 9 7950X3D", "AMD Ryzen 9 9900X", "AMD Ryzen 9 9950X3D2", "AMD Ryzen 9 9955HX3D", "AMD Ryzen AI 9 HX 370", "AMD Ryzen Threadripper 9980X", "Intel(R) Core(TM) i9-14900K" };
-        sb.AppendLine($"power plan by cpu: {string.Join(" ", cpus.Select(c => CpuKind.PlanFor(c)?.Replace("power-plan", "p") ?? "none"))} (expected p p p-ryzen p-ryzen p-ryzen p-dual p-dual p-dual p-dual none none none)");
+        sb.AppendLine($"power plan by cpu: {string.Join(" ", cpus.Select(c => CpuKind.PlanFor(c)?.Replace("power-plan", "p") ?? "none"))} (expected p p p-ryzen p-ryzen p-ryzen p-dual p-dual p-dual p-dual none none p-intel)");
         string[] Fake(double ft, double slow) => new[] { "SwapChainAddress,MsBetweenPresents,CPUStartQPCTimeInMs,MsCPUBusy,MsUntilDisplayed,MsAllInputToPhotonLatency" }
             .Concat(Enumerable.Range(1, 20000).Select(i => string.Create(System.Globalization.CultureInfo.InvariantCulture, $"0x1,{(i % 100 == 0 ? slow : ft)},{i * ft},3,5,{(i % 50 == 0 ? "12" : "NA")}"))).ToArray();
         var all = new List<(double, double)> { (0, 1e9) };
@@ -91,7 +91,7 @@ public static class SelfTest
         sb.AppendLine($"benchmark parts: {r3.Frames} frames (expected about 5000)");
         sb.AppendLine($"benchmark compare: same={Benchmark.Better("low1", r1.Values["low1"], r1.Values["low1"])?.ToString() ?? "no change"} better={Benchmark.Better("low1", r1.Values["low1"], r2.Values["low1"])} worse={Benchmark.Better("low1", r2.Values["low1"], r1.Values["low1"])} (expected no change True False)");
         var safe = Catalog.Load(Path.Combine(AppContext.BaseDirectory, "catalog", "tweaks.json")).Tweaks.Where(t => t.Safe).ToList();
-        string[] never = { "defender-games", "vbs", "power-plan", "power-plan-ryzen", "power-plan-dual", "wu-drivers", "background-apps", "svc-aggro", "svc-drivers" };
+        string[] never = { "defender-games", "vbs", "power-plan", "power-plan-ryzen", "power-plan-dual", "power-plan-intel", "wu-drivers", "background-apps", "svc-aggro", "svc-drivers" };
         var wrong = safe.Where(t => t.OneWay || t.IsAction || t.IsCheck || t.IsChoice || t.Rating is "risky" or "placebo" || never.Contains(t.Id)).Select(t => t.Id);
         sb.AppendLine($"apply safe: {safe.Count} tweaks, not allowed: [{string.Join(" ", wrong)}] (expected empty)");
 
