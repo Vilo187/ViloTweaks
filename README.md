@@ -21,6 +21,10 @@ Gaming tweaker and debloater for Windows 11. More than 100 settings for lower la
 
 Overall status, the safe tweaks and the most important facts about the PC: processor, memory speed, Resizable BAR, BIOS version, refresh rate, USB ports of mouse and keyboard and more. "Worth a look" lists what you can improve in the BIOS or on the hardware.
 
+**After a Windows update** the dashboard lists the tweaks that were switched off since you last opened the tool, with a button to restore them. The check runs when the tool starts, nothing runs in the background. It also notices changes made by other programs or in the Windows settings.
+
+![Tweaks switched off by an update, with sample data](docs/reset.png)
+
 **Apply Safe** only turns on settings that suit almost every gaming PC and can be switched off again. Security, installed apps and the network connection are not touched.
 
 ### Tweaks
@@ -42,7 +46,7 @@ Overall status, the safe tweaks and the most important facts about the PC: proce
 
 Every card shows:
 
-- **How sure the effect is**: Proven, Situational, Info, Risky or Placebo.
+- **How sure the effect is**: Proven, Situational, Info, Risky, Placebo or Not tested yet.
 - **How much to expect**: from "No FPS effect" to High.
 - **What it needs**: a restart, a sign out, a new start of the game, or nothing.
 
@@ -59,7 +63,7 @@ Flip the switches, then press **Apply**. **Select recommended** goes further tha
 | Ryzen X3D, two CCDs | 7950X3D, 9950X3D and similar, also 9900X and 9950X | As in the Balanced plan, core parking stays on |
 | Intel | Desktop CPUs with and without E-cores | Cores never park and hold the full clock, Windows still picks P-cores and E-cores |
 
-All four turn off power saving for USB, PCIe and SSD. Only the Ryzen X3D plan has been measured on a matching CPU so far, feedback on the others is welcome. With two CCDs, start a game and open Resource Monitor to check that half of the cores are parked. If they are not, go back to the Balanced plan of Windows.
+All four turn off power saving for USB, PCIe and SSD. Only the Ryzen X3D plan has run on a matching CPU so far. The others are marked "Not tested yet", feedback is welcome. **Select recommended** does not pick the plans for two CCDs and Intel, choose them yourself. With two CCDs, start a game and open Resource Monitor to check that half of the cores are parked. If they are not, go back to the Balanced plan of Windows.
 
 ### Benchmark
 
@@ -96,7 +100,7 @@ Turn it on after starting your game if you want the game to get high priority.
 
 | Path | Content |
 |---|---|
-| `C:\ProgramData\ViloTweaks` | Backup of old values, settings, log |
+| `C:\ProgramData\ViloTweaks` | Backup of old values, list of active tweaks, settings, log |
 | `C:\Tools\ViloTweaks` | Helpers for timer resolution and audio latency, only if you turn those tweaks on |
 | `%LOCALAPPDATA%\ViloTweaks` | Benchmark history |
 

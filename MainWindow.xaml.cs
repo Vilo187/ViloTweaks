@@ -167,7 +167,7 @@ public partial class MainWindow : Window
 
     // ================================================================ Scan
 
-    async Task Scan()
+    async Task Scan(bool own = false)
     {
         SetBusy(true, "Checking settings …", "Reading registry, services and scripts.");
         foreach (var vm in _all) { vm.Error = null; }
@@ -217,6 +217,7 @@ public partial class MainWindow : Window
         _dashScanned = true;
         UpdateHeader();
         UpdateBar();
+        CheckDrift(own);
         if (IsDashboard) BuildDashboard();
         if (IsBench) BuildBench();
     }
@@ -315,7 +316,7 @@ public partial class MainWindow : Window
         foreach (var vm in pending) if (!vm.HasError) vm.ResetToCurrent();
         var errors = pending.Where(v => v.HasError).ToDictionary(v => v.Def.Id, v => v.Error);
         var details = pending.Where(v => v.IsAction && v.HasDetail).ToDictionary(v => v.Def.Id, v => v.Detail);
-        await Scan();
+        await Scan(true);
         foreach (var vm in pending)
         {
             if (errors.TryGetValue(vm.Def.Id, out var e)) vm.Error = e;

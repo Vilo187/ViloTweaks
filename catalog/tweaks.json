@@ -254,6 +254,7 @@
     "situational": "Situational",
     "risky": "Risky",
     "placebo": "Placebo",
+    "untested": "Not tested yet",
     "info": "Info"
   },
   "tweaks": [
@@ -613,9 +614,9 @@
       "script": "scripts/power-plan-ryzen.ps1",
       "title": "Power plan for Ryzen without X3D",
       "description": "Cores never park and always ask for the full clock.",
-      "rating": "situational",
+      "rating": "untested",
       "recommended": false,
-      "impact": 3,
+      "impact": 0,
       "elite": false,
       "optionLabel": "Ryzen without X3D"
     },
@@ -626,9 +627,9 @@
       "script": "scripts/power-plan-dual.ps1",
       "title": "Power plan for Ryzen with two CCDs",
       "description": "Based on Balanced, core parking stays on. For X3D chips with 12 or 16 cores and Ryzen 9 9900X and 9950X.",
-      "rating": "situational",
+      "rating": "untested",
       "recommended": false,
-      "impact": 2,
+      "impact": 0,
       "elite": false,
       "optionLabel": "Ryzen X3D, two CCDs"
     },
@@ -639,9 +640,9 @@
       "script": "scripts/power-plan-intel.ps1",
       "title": "Power plan for Intel",
       "description": "Cores never park and hold the full clock. Windows still decides what runs on P-cores and E-cores.",
-      "rating": "situational",
+      "rating": "untested",
       "recommended": false,
-      "impact": 3,
+      "impact": 0,
       "elite": false,
       "optionLabel": "Intel"
     },

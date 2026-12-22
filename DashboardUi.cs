@@ -85,6 +85,8 @@ public partial class MainWindow
         Grid.SetColumn(btn, 2); hero.Children.Add(btn);
         OverviewPanel.Children.Add(Wrap(hero));
 
+        if (ready) AddDriftCard();
+
         // ---------------- totals
         var rec = _all.Where(v => v.Def.Recommended && !v.IsCheck && !v.IsAction && !v.IsChoice && v.Current != null).ToList();
         var checks = _all.Where(v => v.IsCheck && _catalog.Categories.Any(c => c.Id == v.Def.Category && c.Tab == "hardware")).ToList();

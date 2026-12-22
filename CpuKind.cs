@@ -26,7 +26,9 @@ public static class CpuKind
         foreach (var t in c.Tweaks)
         {
             if (t.Id == "power-choice") t.Description += fit != null ? $" For your CPU, pick \"{fit}\"." : " There is no plan for your CPU yet, keep the Windows default.";
-            if (t.Id == id) { t.Recommended = true; t.OptionLabel += "  (your CPU)"; }
+            // Only the X3D plan has run on a matching CPU so far. The others are not promised to help, and the ones that could cost FPS are never preselected.
+            if (t.Id == "power-choice" && id != "power-plan") { t.Rating = "untested"; t.Impact = 0; }
+            if (t.Id == id) { t.Recommended = id is "power-plan" or "power-plan-ryzen"; t.OptionLabel += "  (your CPU)"; }
             if (NeedsGameBar && t.Id is "presence-writer" or "debloat-xbox") { t.Recommended = t.Safe = false; t.Description += " Keep it on this PC: your CPU needs the Game Bar to run games on the right cores."; }
         }
     }

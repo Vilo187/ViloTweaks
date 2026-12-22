@@ -128,7 +128,7 @@ public static class Palette
         "proven" => Green,
         "situational" => Yellow,
         "risky" => Red,
-        "placebo" => Gray,
+        "placebo" or "untested" => Gray,
         _ => Teal
     };
 }
@@ -239,7 +239,7 @@ public class TweakVM : Notify
         3 => "High",
         2 => "Medium",
         1 => "Low",
-        _ => Def.Rating == "placebo" ? "No effect" : "No FPS effect"
+        _ => Def.Rating switch { "placebo" => "No effect", "untested" => "Effect not measured", _ => "No FPS effect" }
     };
     public bool HasImpact => Def.Impact > 0;
     public string RatingTip => Def.Rating switch
@@ -248,6 +248,7 @@ public class TweakVM : Notify
         "situational" => "Situational: helps on some PCs or in some games",
         "risky" => "Risky: turns something off that you may miss",
         "placebo" => "Placebo: no measurable effect",
+        "untested" => "Not tested yet: the settings are checked, the effect on this kind of CPU has not been measured",
         _ => "Info: comfort or tidiness, no effect on FPS"
     };
     public string ImpactTip => "Impact on performance and input: " + ImpactLabel;

@@ -79,6 +79,17 @@ public static class SelfTest
         GameModeTest(sb);
         var cpus = new[] { "AMD Ryzen 7 9850X3D 8-Core Processor", "AMD Ryzen 5 7600X3D", "AMD Ryzen 7 9700X", "AMD Ryzen 9 5900X", "AMD Ryzen 9 7950X", "AMD Ryzen 9 7950X3D", "AMD Ryzen 9 9900X", "AMD Ryzen 9 9950X3D2", "AMD Ryzen 9 9955HX3D", "AMD Ryzen AI 9 HX 370", "AMD Ryzen Threadripper 9980X", "Intel(R) Core(TM) i9-14900K" };
         sb.AppendLine($"power plan by cpu: {string.Join(" ", cpus.Select(c => CpuKind.PlanFor(c)?.Replace("power-plan", "p") ?? "none"))} (expected p p p-ryzen p-ryzen p-ryzen p-dual p-dual p-dual p-dual none none p-intel)");
+        {
+            var d = new Drift(); var o = new List<string>();
+            void Step(string build, bool own, params (string, bool?, bool, string)[] x) { bool u = d.Update(x, build, own); o.Add((u ? "u" : "") + string.Join("", d.Reset)); }
+            Step("1", false, ("a", true, false, "x"), ("b", true, false, "x"), ("c", false, false, "x"));    // first check
+            Step("2", false, ("a", false, false, "x"), ("b", null, false, "x"), ("c", false, false, "x"));   // update resets a, b unreadable
+            Step("2", false, ("a", false, false, "x"), ("b", false, false, "x"), ("c", false, false, "x"));  // now b is seen as off
+            Step("2", true, ("a", true, false, "x"), ("b", false, false, "x"), ("c", true, false, "x"));     // tool restores a, turns on c
+            Step("2", true, ("a", true, false, "x"), ("b", false, true, "x"), ("c", false, false, "x"));     // other option for b, user turns c off
+            Step("3", false, ("a", false, false, "y"), ("b", false, true, "x"), ("c", false, false, "x"));   // new tool version defines a differently
+            sb.AppendLine($"reset check: {string.Join(" ", o.Select(s => s == "" ? "-" : s))} (expected - ua ab b - u)");
+        }
         string[] Fake(double ft, double slow) => new[] { "SwapChainAddress,MsBetweenPresents,CPUStartQPCTimeInMs,MsCPUBusy,MsUntilDisplayed,MsAllInputToPhotonLatency" }
             .Concat(Enumerable.Range(1, 20000).Select(i => string.Create(System.Globalization.CultureInfo.InvariantCulture, $"0x1,{(i % 100 == 0 ? slow : ft)},{i * ft},3,5,{(i % 50 == 0 ? "12" : "NA")}"))).ToArray();
         var all = new List<(double, double)> { (0, 1e9) };
